@@ -1,7 +1,6 @@
 import { existsSync } from "node:fs";
 import path from "node:path";
 import Image from "next/image";
-import Link from "next/link";
 import { site, type FormationIcon } from "@/config/site";
 
 const photoAlt =
@@ -54,7 +53,7 @@ export function Formation() {
     <section
       id="formation"
       aria-labelledby="formation-title"
-      className="diagonal-top diagonal-white relative isolate bg-white pb-14 pt-28 lg:pb-[72px] lg:pt-32"
+      className="relative isolate bg-white pb-14 pt-16 lg:pb-[72px] lg:pt-20"
     >
       <div
         aria-hidden="true"
@@ -176,14 +175,14 @@ export function Formation() {
               </ul>
             </div>
 
-            <Link
+            <a
               href={href}
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               className="btn btn-accent w-full font-extrabold shadow-[0_16px_32px_-14px_rgba(255,194,14,0.9)] motion-reduce:hover:bg-yellow"
             >
               {cta}
-            </Link>
+            </a>
           </div>
         </div>
 

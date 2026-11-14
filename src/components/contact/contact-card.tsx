@@ -1,12 +1,6 @@
-import { existsSync } from "node:fs";
-import path from "node:path";
 import Image from "next/image";
 import { site } from "@/config/site";
 import { WhatsAppQrCode } from "@/components/contact/whatsapp-qr";
-
-const MAP_SRC = "/images/carte-lome.webp";
-const MAP_ALT = "Carte statique de Lomé, Togo";
-const MAP_FILE = path.join(process.cwd(), "public", "images", "carte-lome.webp");
 
 const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${site.location.lat},${site.location.lng}`;
 
@@ -54,30 +48,14 @@ function ContactIcon({ name }: { name: keyof typeof icons }) {
 }
 
 function MapVisual() {
-  if (!existsSync(MAP_FILE)) {
-    return (
-      <div
-        role="img"
-        aria-label={MAP_ALT}
-        className="absolute inset-0 bg-[#e2e8f4]"
-      >
-        <div
-          aria-hidden="true"
-          className="blueprint-grid absolute inset-0 opacity-70"
-        />
-      </div>
-    );
-  }
-
   return (
     <Image
-      src={MAP_SRC}
-      alt={MAP_ALT}
-      width={900}
-      height={500}
-      loading="lazy"
+      src="/images/carte lome.png"
+      alt="Carte de Lomé, Togo — localisation BG Structure Engineering"
+      fill
       sizes="(min-width: 1024px) 560px, 100vw"
-      className="h-full w-full object-cover"
+      loading="lazy"
+      className="object-cover"
     />
   );
 }
@@ -85,53 +63,32 @@ function MapVisual() {
 export function ContactCard() {
   return (
     <div className="overflow-hidden rounded-[20px] border border-blue/15 bg-white shadow-[0_24px_60px_-30px_rgba(11,42,111,0.35)]">
-      <div className="relative aspect-[9/5] w-full overflow-hidden bg-[#e2e8f4]">
-        <MapVisual />
+      <a
+        href={mapsUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Ouvrir notre localisation dans Google Maps"
+        className="relative block aspect-[9/5] w-full overflow-hidden bg-[#e2e8f4] cursor-pointer"
+      >
+        <div className="absolute inset-0 scale-150 origin-[55%_45%]">
+          <MapVisual />
+        </div>
 
         <span className="absolute left-4 top-4 inline-flex items-center gap-2 rounded-full bg-white/95 px-4 py-2 text-base font-semibold text-navy shadow-sm">
-          <span
-            aria-hidden="true"
-            className="h-2 w-2 rounded-full bg-yellow"
-          />
+          <span aria-hidden="true" className="h-2 w-2 rounded-full bg-yellow" />
           {site.location.label}
         </span>
 
-        <span
-          aria-hidden="true"
-          className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-full drop-shadow-md"
-        >
-          <svg
-            viewBox="0 0 24 24"
-            fill="currentColor"
-            className="h-10 w-10 text-yellow"
-          >
-            <path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5z" />
-          </svg>
-        </span>
-
-        <a
-          href={mapsUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="absolute bottom-3 right-3 inline-flex min-h-12 items-center gap-2 rounded-full border border-border-subtle bg-white/95 px-4 py-2 text-base font-semibold text-navy shadow-sm hover:bg-white"
-        >
+        <span className="absolute bottom-3 right-3 inline-flex min-h-10 items-center gap-2 rounded-full border border-border-subtle bg-white/95 px-4 py-2 text-sm font-semibold text-navy shadow-sm">
           Ouvrir dans Google Maps
-          <svg
-            aria-hidden="true"
-            focusable="false"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            className="h-5 w-5"
-          >
+          <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"
+            className="h-4 w-4">
             <path d="M14 4h6v6M20 4l-9 9" />
             <path d="M18 13v6a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h6" />
           </svg>
-        </a>
-      </div>
+        </span>
+      </a>
 
       <div className="flex flex-col gap-6 p-6 sm:flex-row sm:items-start sm:justify-between sm:p-8">
         <ul className="space-y-4 text-navy">

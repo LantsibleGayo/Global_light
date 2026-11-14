@@ -11,7 +11,7 @@ export function Realisations() {
     <section
       id="realisations"
       aria-labelledby="realisations-title"
-      className="diagonal-top diagonal-navy relative isolate bg-gradient-to-b from-navy/90 to-blue/85 pt-28 lg:pt-32"
+      className="relative isolate bg-gradient-to-b from-navy/90 to-blue/85 pt-16 pb-0 lg:pt-20"
     >
       <div
         aria-hidden="true"
@@ -28,11 +28,17 @@ export function Realisations() {
           </h2>
         </div>
 
-        <ul className="mt-10 grid gap-6 sm:grid-cols-2 lg:mt-14 lg:grid-cols-3">
-          {projects.map((project) => (
+        <ul className="mt-8 grid grid-cols-2 gap-4 lg:mt-14 lg:grid-cols-3">
+          {projects.map((project, index) => (
             <li key={project.slug}>
-              <article className="group flex h-full flex-col rounded-2xl bg-white p-4 shadow-xl shadow-navy-deep/20 transition-transform duration-[450ms] hover:-translate-y-1 motion-reduce:transition-none motion-reduce:hover:translate-y-0">
-                <div className="reveal reveal-photo relative aspect-[4/3] overflow-hidden rounded-xl bg-[#e2e8f4] transition-transform duration-[450ms] group-hover:scale-[1.06]">
+              <article className="group relative flex h-full flex-col rounded-2xl bg-white p-2 shadow-xl shadow-navy-deep/20 transition-transform duration-[450ms] hover:-translate-y-1 motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:p-4">
+                {/* Lien couvre-tout sur mobile */}
+                <Link
+                  href={`/realisations/${project.slug}`}
+                  aria-label={`Voir le projet : ${project.type}, ${project.year}`}
+                  className="absolute inset-0 z-10 sm:hidden"
+                />
+                <div style={{ "--i": index } as React.CSSProperties} className="reveal reveal-photo relative aspect-[4/3] overflow-hidden rounded-xl bg-[#e2e8f4] transition-transform duration-[450ms] group-hover:scale-[1.06]">
                   <ProjectImage
                     src={project.image}
                     alt={project.alt}
@@ -41,19 +47,19 @@ export function Realisations() {
                   />
                 </div>
 
-                <div className="flex flex-1 flex-col px-1 pb-1 pt-5">
-                  <h3 className="font-display text-xl font-extrabold text-navy">
+                <div className="flex flex-1 flex-col px-1 pb-1 pt-3">
+                  <h3 className="font-display text-sm font-extrabold text-navy sm:text-xl">
                     {project.type}
                   </h3>
-                  <p className="mt-1 text-base font-medium text-muted">
+                  <p className="mt-0.5 text-xs font-medium text-muted sm:text-base">
                     {project.year}
                   </p>
 
-                  <div className="mt-auto pt-5">
+                  <div className="mt-auto pt-2 sm:pt-4">
                     <Link
                       href={`/realisations/${project.slug}`}
                       aria-label={`Voir le projet : ${project.type}, ${project.year}`}
-                      className="btn btn-primary w-full sm:w-auto"
+                      className="hidden sm:inline-flex btn btn-primary w-full sm:w-auto text-sm"
                     >
                       Voir le projet
                       <svg
@@ -78,7 +84,7 @@ export function Realisations() {
         </ul>
       </div>
 
-      <div className="relative z-10 mt-12 bg-yellow sm:mt-44 sm:-translate-y-28 lg:mt-48">
+      <div className="relative z-10 mt-12 bg-yellow">
         <div className="container-page flex flex-col items-start justify-between gap-5 py-8 sm:flex-row sm:items-center lg:py-10">
           <p className="font-display text-2xl font-bold text-navy lg:text-3xl">
             Vos projets, notre expertise

@@ -36,7 +36,7 @@ export function Hero() {
   return (
     <section
       aria-labelledby="hero-title"
-      className="diagonal-bottom relative isolate flex min-h-[80vh] flex-col overflow-hidden bg-navy lg:min-h-[85vh]"
+      className="relative isolate flex min-h-[80vh] flex-col overflow-hidden bg-navy lg:min-h-[85vh]"
     >
       <div className="relative flex flex-1 flex-col">
         <HeroVideo
@@ -114,7 +114,7 @@ export function Hero() {
                 href={secondaryCta.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-13 w-full items-center justify-center gap-2 rounded-full border-2 border-white px-6 py-3 font-body text-lg font-semibold text-white transition-transform duration-[450ms] hover:bg-white hover:text-navy sm:w-auto"
+                className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full border-2 border-white px-5 py-3 font-body text-base font-semibold text-white transition-transform duration-[450ms] hover:bg-white hover:text-navy sm:w-auto"
               >
                 <svg
                   aria-hidden="true"
@@ -208,27 +208,14 @@ export function Hero() {
         </g>
       </svg>
 
-      <div className="relative z-10 translate-y-0 border-t border-white/15 bg-navy/40 sm:-translate-y-28">
+      <div className="relative z-10 border-t border-white/15 bg-navy/40">
         <div className="container-page py-5">
-          <ul className="grid gap-3 sm:grid-cols-3">
+          <ul className="flex items-center justify-center gap-4 text-center flex-wrap sm:gap-8">
             {site.hero.proofs.map((proof) => (
               <li
                 key={proof}
-                className="flex items-center gap-3 text-base text-white"
+                className="text-sm font-semibold text-white sm:text-base"
               >
-                <svg
-                  aria-hidden="true"
-                  focusable="false"
-                  viewBox="0 0 20 20"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2.2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  className="h-5 w-5 shrink-0 text-yellow"
-                >
-                  <path d="M4 10.5l4 4 8-9" />
-                </svg>
                 {proof}
               </li>
             ))}

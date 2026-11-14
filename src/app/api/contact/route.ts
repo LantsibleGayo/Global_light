@@ -7,7 +7,6 @@ export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 const MAX_BODY_BYTES = 8_192;
-const RESEND_ENDPOINT = "https://api.resend.com/emails";
 const UNAVAILABLE_MESSAGE =
   "Service momentanément indisponible, écrivez-nous sur WhatsApp.";
 
@@ -17,25 +16,28 @@ function clientIp(request: Request): string {
     const first = forwarded.split(",")[0]?.trim();
     if (first) return first;
   }
-
   return request.headers.get("x-real-ip")?.trim() || "unknown";
-}
-
-function escapeHtml(value: string): string {
-  return value
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;")
-    .replace(/'/g, "&#39;");
 }
 
 function stripHeaderBreaks(value: string): string {
   return value.replace(/[\r\n]+/g, " ").trim();
 }
 
-function toHtmlParagraph(value: string): string {
-  return escapeHtml(value).replace(/\r?\n/g, "<br />");
+/**
+ * Envoie un message WhatsApp au propriétaire via CallMeBot.
+ * Activation (une seule fois) : envoyer "I allow callmebot to send me messages"
+ * au +34 644 61 97 99 sur WhatsApp pour obtenir votre apikey.
+ */
+async function sendWhatsApp(phone: string, apiKey: string, message: string): Promise<void> {
+  const encoded = encodeURIComponent(message);
+  const url = `https://api.callmebot.com/whatsapp.php?phone=${phone}&text=${encoded}&apikey=${apiKey}`;
+  const response = await fetch(url, {
+    signal: AbortSignal.timeout(10_000),
+    cache: "no-store",
+  });
+  if (!response.ok) {
+    throw new Error(`CallMeBot error: ${response.status}`);
+  }
 }
 
 export async function POST(request: Request) {
@@ -43,14 +45,8 @@ export async function POST(request: Request) {
 
   if (!limit.ok) {
     return NextResponse.json(
-      {
-        ok: false,
-        error: "Trop de demandes envoyées. Réessayez dans quelques minutes.",
-      },
-      {
-        status: 429,
-        headers: { "Retry-After": String(limit.retryAfter) },
-      },
+      { ok: false, error: "Trop de demandes envoyées. Réessayez dans quelques minutes." },
+      { status: 429, headers: { "Retry-After": String(limit.retryAfter) } },
     );
   }
 
@@ -64,7 +60,6 @@ export async function POST(request: Request) {
   }
 
   let payload: unknown;
-
   try {
     payload = JSON.parse(raw);
   } catch {
@@ -78,21 +73,18 @@ export async function POST(request: Request) {
 
   if (!parsed.success) {
     return NextResponse.json(
-      {
-        ok: false,
-        error: "Formulaire invalide.",
-        fields: contactFieldErrors(parsed.error),
-      },
+      { ok: false, error: "Formulaire invalide.", fields: contactFieldErrors(parsed.error) },
       { status: 422 },
     );
   }
 
+  // Anti-spam honeypot
   if (parsed.data.honeypot.length > 0) {
     return NextResponse.json({ ok: true }, { status: 200 });
   }
 
+  // Anti-spam timer
   const elapsed = Date.now() - parsed.data.startedAt;
-
   if (elapsed < MIN_FORM_FILL_MS) {
     return NextResponse.json(
       { ok: false, error: "Formulaire invalide." },
@@ -100,61 +92,32 @@ export async function POST(request: Request) {
     );
   }
 
-  const apiKey = process.env.RESEND_API_KEY;
-  const toEmail = process.env.CONTACT_TO_EMAIL;
-  const fromEmail =
-    process.env.CONTACT_FROM_EMAIL ||
-    "BG Structure Engineering <onboarding@resend.dev>";
+  const ownerPhone  = process.env.CALLMEBOT_PHONE;   // ex. 22873205201 (sans +)
+  const callMeBotKey = process.env.CALLMEBOT_APIKEY; // clé reçue de CallMeBot
 
-  if (!apiKey || !toEmail) {
+  if (!ownerPhone || !callMeBotKey) {
     return NextResponse.json(
       { ok: false, error: UNAVAILABLE_MESSAGE },
       { status: 503 },
     );
   }
 
-  const safeName = stripHeaderBreaks(parsed.data.name).slice(0, 80);
-  const safePhone = stripHeaderBreaks(parsed.data.phone).slice(0, 20);
-  const safeMessage = parsed.data.message.slice(0, 1_000);
+  const safeName    = stripHeaderBreaks(parsed.data.name).slice(0, 80);
+  const safePhone   = stripHeaderBreaks(parsed.data.phone).slice(0, 20);
+  const safeMessage = parsed.data.message.slice(0, 500);
 
-  const textBody = [
-    "Nouvelle demande de devis",
+  const whatsappMessage = [
+    "📋 *Nouvelle demande — site BG*",
     "",
-    `Nom : ${safeName}`,
-    `Téléphone : ${safePhone}`,
+    `👤 Nom : ${safeName}`,
+    `📞 Tél : ${safePhone}`,
     "",
-    "Projet :",
+    `💬 Projet :`,
     safeMessage,
   ].join("\n");
 
-  const htmlBody = [
-    "<h2>Nouvelle demande de devis</h2>",
-    `<p><strong>Nom :</strong> ${escapeHtml(safeName)}</p>`,
-    `<p><strong>Téléphone :</strong> ${escapeHtml(safePhone)}</p>`,
-    `<p><strong>Projet :</strong><br />${toHtmlParagraph(safeMessage)}</p>`,
-  ].join("");
-
   try {
-    const response = await fetch(RESEND_ENDPOINT, {
-      method: "POST",
-      headers: {
-        authorization: `Bearer ${apiKey}`,
-        "content-type": "application/json",
-      },
-      body: JSON.stringify({
-        from: fromEmail,
-        to: [toEmail],
-        subject: "Nouvelle demande de devis — site BG",
-        text: textBody,
-        html: htmlBody,
-      }),
-      signal: AbortSignal.timeout(8_000),
-      cache: "no-store",
-    });
-
-    if (!response.ok) {
-      throw new Error("Email delivery failed");
-    }
+    await sendWhatsApp(ownerPhone, callMeBotKey, whatsappMessage);
   } catch {
     return NextResponse.json(
       { ok: false, error: UNAVAILABLE_MESSAGE },

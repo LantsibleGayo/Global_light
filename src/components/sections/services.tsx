@@ -6,7 +6,7 @@ export function Services() {
     <section
       id="services"
       aria-labelledby="services-title"
-      className="diagonal-top diagonal-paper relative isolate bg-paper pb-16 pt-28 lg:pb-24 lg:pt-32"
+      className="relative isolate bg-paper pb-16 pt-16 lg:pb-24 lg:pt-20"
     >
       <div
         aria-hidden="true"
@@ -88,38 +88,34 @@ export function Services() {
           </h2>
         </div>
 
-        <ul className="mt-10 grid gap-6 sm:grid-cols-2 lg:mt-14 lg:grid-cols-2">
+        <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:mt-14 lg:grid-cols-3">
           {site.services.map((service, index) => (
             <li
               key={service.slug}
-              className={
-                index === 0 || index === site.services.length - 1
-                  ? "lg:col-span-2"
-                  : undefined
-              }
+              className="flex flex-col"
             >
               <article
                 style={{ "--i": index } as React.CSSProperties}
-                className="reveal reveal-card flex flex-col rounded-2xl border border-white/15 bg-navy p-7 shadow-lg shadow-navy/15 transition-transform duration-[450ms] hover:-translate-y-1.5 hover:rotate-[-0.6deg] hover:bg-navy-deep motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:p-8"
+                className="reveal reveal-card flex h-full flex-col rounded-2xl border border-white/15 bg-navy p-5 shadow-lg shadow-navy/15 transition-transform duration-[450ms] hover:-translate-y-1.5 hover:rotate-[-0.6deg] hover:bg-navy-deep motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:p-6"
               >
                 <span
                   aria-hidden="true"
-                  className="service-number font-display text-6xl font-extrabold leading-none text-yellow"
+                  className="service-number font-display text-4xl font-extrabold leading-none text-yellow"
                 >
                   {String(index + 1).padStart(2, "0")}
                 </span>
 
-                <h3 className="mt-5 font-display text-2xl font-extrabold text-white">
+                <h3 className="mt-3 font-display text-lg font-extrabold text-white">
                   {service.title}
                 </h3>
-                <p className="mt-3 text-base leading-[1.5] text-white/90">
+                <p className="mt-2 text-sm leading-relaxed text-white/90">
                   {service.summary}
                 </p>
 
                 {service.href ? (
                   <Link
                     href={service.href}
-                    className="mt-auto inline-flex min-h-12 items-center gap-2 pt-5 font-body text-base font-semibold text-yellow hover:underline"
+                    className="mt-auto inline-flex min-h-10 items-center gap-2 pt-4 font-body text-sm font-semibold text-yellow hover:underline"
                   >
                     En savoir plus
                     <svg

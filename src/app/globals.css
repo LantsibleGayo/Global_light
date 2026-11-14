@@ -288,39 +288,7 @@
     display: none;
   }
 
-  .diagonal-top {
-    position: relative;
-    isolation: isolate;
-  }
 
-  .diagonal-top::before {
-    position: absolute;
-    z-index: -1;
-    inset: -7rem 0 auto;
-    height: 7rem;
-    clip-path: polygon(0 100%, 100% 76%, 100% 100%);
-    content: "";
-  }
-
-  .diagonal-paper::before {
-    background: var(--color-paper);
-  }
-
-  .diagonal-white::before {
-    background: var(--color-white);
-  }
-
-  .diagonal-navy::before {
-    background: var(--color-navy);
-  }
-
-  .diagonal-contact::before {
-    background: var(--color-contact);
-  }
-
-  .diagonal-bottom {
-    overflow: visible;
-  }
 
   .section-kicker {
     display: block;
@@ -439,6 +407,15 @@
 
   html.js .hero-video-media {
     animation: hero-video-zoom 20s ease-in-out infinite alternate;
+  }
+
+  /* Wave animations */
+  html.js .wave-path-1 {
+    animation: wave-shift 7s ease-in-out infinite alternate;
+  }
+
+  html.js .wave-path-2 {
+    animation: wave-shift 10s ease-in-out infinite alternate-reverse;
   }
 
   html.js .page-transition {

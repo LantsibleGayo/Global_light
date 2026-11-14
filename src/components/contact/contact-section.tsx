@@ -13,10 +13,10 @@ export function ContactSection({ headingLevel = "h2" }: ContactSectionProps) {
     <section
       id="contact"
       aria-labelledby="contact-title"
-      className="diagonal-top diagonal-contact bg-contact pb-16 pt-28 lg:pb-24 lg:pt-32"
+      className="bg-contact pb-12 pt-12 lg:pb-16 lg:pt-16"
     >
       <div className="container-page">
-        <div className="grid gap-8 lg:grid-cols-12 lg:gap-10">
+        <div className="grid gap-6 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-5">
             <div
               id="devis"
@@ -31,9 +31,8 @@ export function ContactSection({ headingLevel = "h2" }: ContactSectionProps) {
               >
                 Nous contacter
               </Heading>
-              <p className="mt-4 text-lg leading-relaxed text-muted">
-                Parlons de votre projet. Nous vous guiderons vers la bonne
-                solution.
+              <p className="mt-3 text-base leading-relaxed text-muted">
+                Parlons de votre projet.
               </p>
 
               <ContactForm />
