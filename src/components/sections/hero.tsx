@@ -1,6 +1,6 @@
 import { existsSync } from "node:fs";
 import path from "node:path";
-import Link from "next/link";
+import { HeroScene } from "@/components/sections/hero-scene";
 import { HeroVideo } from "@/components/sections/hero-video";
 import { site } from "@/config/site";
 
@@ -8,8 +8,29 @@ function publicFileExists(...segments: string[]): boolean {
   return existsSync(path.join(process.cwd(), "public", ...segments));
 }
 
+function Words({ text }: { text: string }) {
+  return (
+    <>
+      {text.split(/(\s+)/).map((part, index) => {
+        if (part.length === 0) return null;
+        if (/^\s+$/.test(part)) return part;
+
+        return (
+          <span
+            key={`${part}-${index}`}
+            data-word=""
+            className="inline-block will-change-transform"
+          >
+            {part}
+          </span>
+        );
+      })}
+    </>
+  );
+}
+
 export function Hero() {
-  const { title, titleHighlight, primaryCta, secondaryCta } =
+  const { title, titleHighlight, secondaryCta } =
     site.hero;
 
   const highlightIndex = title.indexOf(titleHighlight);
@@ -34,87 +55,81 @@ export function Hero() {
   const hasWebm = publicFileExists("videos", "hero.webm");
 
   return (
-    <section
-      aria-labelledby="hero-title"
-      className="relative isolate flex min-h-[80vh] flex-col overflow-hidden bg-navy lg:min-h-[85vh]"
-    >
-      <div className="relative flex flex-1 flex-col">
-        <HeroVideo
-          hasPoster={hasPoster}
-          hasMp4={hasMp4}
-          mp4Src={mp4Src}
-          hasWebm={hasWebm}
-        />
+    <HeroScene>
+      <HeroVideo
+        hasPoster={hasPoster}
+        hasMp4={hasMp4}
+        mp4Src={mp4Src}
+        hasWebm={hasWebm}
+        controlClassName="bottom-32 right-4"
+      />
 
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(7,28,74,0.98)_0%,rgba(11,42,111,0.88)_42%,rgba(11,42,111,0.2)_100%)]"
-        />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(7,28,74,0.98)_0%,rgba(11,42,111,0.88)_42%,rgba(11,42,111,0.2)_100%)]"
+      />
 
-        <div className="container-page relative z-10 flex flex-1 flex-col items-center justify-center py-16 text-center lg:py-24">
+      <div className="container-page relative z-10 flex flex-1 flex-col items-center justify-center py-16 text-center lg:py-24">
           <div className="flex max-w-4xl flex-col items-center">
             <h1
               id="hero-title"
+              data-anim="split-words"
+              data-trigger="load"
+              data-delay="0.05"
               aria-label={title}
-              className="max-w-4xl text-[clamp(1.875rem,8vw,2.4rem)] font-extrabold leading-[1.05] text-white sm:text-hero"
+              className="hero-title-font max-w-4xl text-[clamp(2.5rem,9vw,4.5rem)] leading-[1.1] text-white"
             >
-              {hasHighlight ? (
-                <>
-                  <span className="hero-line-mask">
-                    <span className="hero-line-text">{firstLine}</span>
-                  </span>{" "}
-                  {secondLine ? (
-                    <>
-                      <span className="hero-line-mask">
-                        <span className="hero-line-text">{secondLine}</span>
-                      </span>{" "}
-                    </>
-                  ) : null}
-                  <span className="hero-line-mask">
-                    <span className="hero-line-text">
-                      <span className="hero-title-highlight text-yellow">
-                        {titleHighlight}
-                        <svg
-                          aria-hidden="true"
-                          focusable="false"
-                          viewBox="0 0 280 14"
-                          preserveAspectRatio="none"
-                          className="hero-title-underline"
-                        >
-                          <path
-                            pathLength="100"
-                            d="M3 9C54 5 103 10 151 7s88-1 126-5"
-                            fill="none"
-                            stroke="currentColor"
-                            strokeWidth="3"
-                            strokeLinecap="round"
-                          />
-                        </svg>
-                      </span>
-                      {after}
-                    </span>
-                  </span>
-                </>
-              ) : (
-                <span className="hero-line-mask">
-                  <span className="hero-line-text">{title}</span>
+              <span className="hero-line-mask block">
+                <span className="hero-line-text block">
+                  <span data-word="" className="inline-block will-change-transform">Un</span>{" "}
+                  <span data-word="" className="inline-block will-change-transform">bâtiment</span>{" "}
+                  <span data-word="" className="inline-block will-change-transform">solide</span>
                 </span>
-              )}
+              </span>
+              <span className="hero-line-mask block">
+                <span className="hero-line-text block">
+                  <span data-word="" className="inline-block will-change-transform">commence</span>{" "}
+                  <span data-word="" className="inline-block will-change-transform">par</span>{" "}
+                  <span data-word="" className="inline-block will-change-transform">une</span>
+                </span>
+              </span>
+              <span className="hero-line-mask block">
+                <span className="hero-line-text block">
+                  <span className="hero-title-highlight text-yellow">
+                    <span data-word="" className="inline-block will-change-transform">bonne</span>{" "}
+                    <span data-word="" className="inline-block will-change-transform">étude.</span>
+                    <svg
+                      aria-hidden="true"
+                      focusable="false"
+                      viewBox="0 0 280 14"
+                      preserveAspectRatio="none"
+                      className="hero-title-underline"
+                    >
+                      <path
+                        pathLength="100"
+                        d="M3 9C54 5 103 10 151 7s88-1 126-5"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="3"
+                        strokeLinecap="round"
+                      />
+                    </svg>
+                  </span>
+                </span>
+              </span>
             </h1>
 
-            <div className="mt-8 flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
-              <Link
-                href={primaryCta.href}
-                className="btn btn-accent w-full sm:w-auto"
-              >
-                {primaryCta.label}
-              </Link>
-
+            <div
+              data-anim="fade-up"
+              data-trigger="load"
+              data-delay="1.75"
+              className="mt-8 flex flex-col items-center gap-3 sm:flex-row sm:justify-center"
+            >
               <a
                 href={secondaryCta.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full border-2 border-white px-5 py-3 font-body text-base font-semibold text-white transition-transform duration-[450ms] hover:bg-white hover:text-navy sm:w-auto"
+                className="inline-flex min-h-13 w-full items-center justify-center gap-2 rounded-full border-2 border-white px-6 py-3 font-body text-lg font-semibold text-white transition-transform duration-[450ms] hover:bg-white hover:text-navy sm:w-auto"
               >
                 <svg
                   aria-hidden="true"
@@ -130,7 +145,6 @@ export function Hero() {
             </div>
           </div>
         </div>
-      </div>
 
       <svg
         aria-hidden="true"
@@ -210,11 +224,14 @@ export function Hero() {
 
       <div className="relative z-10 border-t border-white/15 bg-navy/40">
         <div className="container-page py-5">
-          <ul className="flex items-center justify-center gap-4 text-center flex-wrap sm:gap-8">
-            {site.hero.proofs.map((proof) => (
+          <ul className="flex w-full items-center justify-between gap-x-2">
+              {site.hero.proofs.map((proof, index) => (
               <li
+                data-anim="fade-up"
+                data-trigger="load"
+                data-delay={2.1 + index * 0.1}
                 key={proof}
-                className="text-sm font-semibold text-white sm:text-base"
+                className="text-[15px] font-bold text-white whitespace-nowrap"
               >
                 {proof}
               </li>
@@ -222,6 +239,6 @@ export function Hero() {
           </ul>
         </div>
       </div>
-    </section>
+    </HeroScene>
   );
 }

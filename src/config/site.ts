@@ -1,4 +1,4 @@
-export type NavItem = {
+﻿export type NavItem = {
   label: string;
   href: string;
 };
@@ -69,10 +69,10 @@ export const site = {
   address: {
     city: "Lomé",
     country: "Togo",
-    display: "Lomé, Togo",
+    display: "Lomé, Djagblé",
   },
   location: {
-    label: "Lomé, Togo",
+    label: "Lomé, Djagblé",
     lat: 6.255223,
     lng: 1.290138,
     confirmed: true,
@@ -100,7 +100,7 @@ export const site = {
     proofs: [
       "Études & plans",
       "Suivi de chantier",
-      "Lomé, Togo",
+      "Lomé, Djagblé",
     ],
   },
   services: [
@@ -145,12 +145,14 @@ export const site = {
       { icon: "certificate", label: "Attestation de fin de cycle" },
     ],
     programme: [
-      "Présentation des métiers du BTP",
-      "Organisation d'un chantier",
-      "Rôles du maître d'ouvrage, du maître d'œuvre, de l'entreprise et du technicien",
-      "Terminologie du bâtiment et du génie civil",
-      "Lecture générale d'un projet de construction",
-      "Notions de qualité, coût et délai",
+      "Métiers du BTP et lecture d'un projet",
+      "Plans, matériaux et fondations",
+      "Structure : poteaux, poutres, dalles",
+      "Métré et estimation des coûts",
+      "Organisation, sécurité et qualité du chantier",
+      "Suivi des délais et du budget",
+      "Visite de chantier et exercices pratiques",
+      "Apprentissage des outils et logiciels du métier",
     ],
     cta: "S'inscrire à la formation",
     href: FORMATION_WHATSAPP_URL,
@@ -178,12 +180,13 @@ export const site = {
     },
   ] satisfies Value[],
   navigation: [
-    { label: "Accueil", href: "/" },
-    { label: "Services", href: "/#services" },
-    { label: "Réalisations", href: "/#realisations" },
-    { label: "Formation", href: "/formation" },
-    { label: "Contact", href: "/contact" },
+    { label: "Accueil",      href: "#accueil" },
+    { label: "Services",     href: "#services" },
+    { label: "Réalisations", href: "#realisations" },
+    { label: "Formation",    href: "#formation" },
+    { label: "Contact",      href: "#contact" },
   ] satisfies NavItem[],
 } as const;
 
 export type Site = typeof site;
+

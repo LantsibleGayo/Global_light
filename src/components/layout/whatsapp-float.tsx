@@ -1,11 +1,13 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
+import { gsap, useGSAP } from "@/lib/gsap";
 import { site } from "@/config/site";
 
 export function WhatsAppFloat() {
   const pathname = usePathname();
+  const floatRef = useRef<HTMLAnchorElement>(null);
   const [contactState, setContactState] = useState<{
     path: string;
     hidden: boolean;
@@ -13,6 +15,43 @@ export function WhatsAppFloat() {
 
   const hiddenInContact =
     contactState.path === pathname && contactState.hidden;
+
+  useGSAP(
+    () => {
+      const element = floatRef.current;
+      if (!element) return;
+
+      const reducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)",
+      ).matches;
+
+      if (reducedMotion) {
+        gsap.set(element, { scale: 1, autoAlpha: 1 });
+        return;
+      }
+
+      gsap.set(element, { scale: 0, autoAlpha: 0 });
+
+      gsap.to(element, {
+        scale: 1,
+        autoAlpha: 1,
+        duration: 0.55,
+        delay: 1.5,
+        ease: "back.out(1.7)",
+      });
+
+      gsap
+        .timeline({ repeat: -1, repeatDelay: 4.2, delay: 2.5 })
+        .to(element, {
+          scale: 1.06,
+          duration: 0.4,
+          yoyo: true,
+          repeat: 1,
+          ease: "sine.inOut",
+        });
+    },
+    { scope: floatRef },
+  );
 
   useEffect(() => {
     const section = document.getElementById("contact");
@@ -47,11 +86,12 @@ export function WhatsAppFloat() {
 
   return (
     <a
+      ref={floatRef}
       href={site.whatsappUrl}
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Écrire sur WhatsApp"
-      className={`fixed bottom-5 right-5 z-30 h-16 w-16 items-center justify-center rounded-full bg-whatsapp text-navy shadow-lg shadow-navy/25 transition-transform hover:scale-105 motion-reduce:transition-none motion-reduce:hover:scale-100 ${
+      className={`fixed bottom-5 right-5 z-30 h-16 w-16 items-center justify-center rounded-full bg-whatsapp text-navy shadow-lg shadow-navy/25 transition-[scale] duration-300 hover:scale-105 motion-reduce:transition-none motion-reduce:hover:scale-100 ${
         hiddenInContact ? "hidden lg:inline-flex" : "inline-flex"
       }`}
     >

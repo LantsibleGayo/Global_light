@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import { ContactSection } from "@/components/contact/contact-section";
 import { Hero } from "@/components/sections/hero";
+import { Services } from "@/components/sections/services";
 import { Realisations } from "@/components/sections/realisations";
 import { Formation } from "@/components/sections/formation";
-import { Services } from "@/components/sections/services";
+import { ContactSection } from "@/components/contact/contact-section";
 
 export const metadata: Metadata = {
   title: { absolute: "Bureau d'études en structures à Lomé, Togo" },
@@ -14,16 +14,22 @@ export const metadata: Metadata = {
 
 export default function Home() {
   return (
-    <main
-      id="contenu"
-      data-fullpage="true"
-      className="flex flex-1 flex-col"
-    >
-      <Hero />
-      <Services />
-      <Realisations />
-      <Formation />
-      <ContactSection />
+    <main id="contenu" className="flex flex-1 flex-col">
+      <section id="accueil">
+        <Hero />
+      </section>
+      <section id="services">
+        <Services />
+      </section>
+      <section id="realisations">
+        <Realisations />
+      </section>
+      <section id="formation">
+        <Formation />
+      </section>
+      <section id="contact">
+        <ContactSection />
+      </section>
     </main>
   );
 }

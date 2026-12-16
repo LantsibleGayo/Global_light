@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ProjectImage } from "@/components/realisations/project-image";
+import { ProjectGallery } from "@/components/realisations/project-gallery";
 import { site } from "@/config/site";
 import { getProject, projects } from "@/data/projects";
 
@@ -76,36 +76,14 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
         </div>
       </div>
 
-      {/* Image principale */}
-      <div className="container-page mt-6">
-        <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl bg-[#e2e8f4] shadow-lg sm:aspect-[16/9]">
-          <ProjectImage
-            src={project.image}
-            alt={project.alt}
-            sizes="(min-width:1280px) 1200px, 100vw"
-          />
-        </div>
-      </div>
-
-      {/* Galerie */}
-      {project.gallery && project.gallery.length > 1 ? (
-        <div className="container-page mt-3">
-          <ul className="grid grid-cols-3 gap-2 sm:grid-cols-4 sm:gap-3">
-            {project.gallery.slice(1).map((image) => (
-              <li
-                key={image.image}
-                className="relative aspect-[4/3] overflow-hidden rounded-xl bg-[#e2e8f4]"
-              >
-                <ProjectImage
-                  src={image.image}
-                  alt={image.alt}
-                  sizes="(min-width:640px) 25vw, 33vw"
-                />
-              </li>
-            ))}
-          </ul>
-        </div>
-      ) : null}
+      {/* Galerie interactive */}
+      <ProjectGallery
+        images={[
+          { image: project.image, alt: project.alt },
+          ...(project.gallery ?? []),
+        ]}
+        className="lg:max-w-4xl lg:mx-auto"
+      />
 
       {/* Fiche projet + Description */}
       <div className="container-page mt-8 pb-12 lg:pb-20">
@@ -140,8 +118,8 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
           <h2 className="text-xl font-extrabold text-navy sm:text-h3">À propos du projet</h2>
           <p className="mt-3 text-sm leading-relaxed text-muted sm:text-base">
             Ce projet de <strong className="text-navy">{project.type.toLowerCase()}</strong> réalisé
-            en <strong className="text-navy">{project.year}</strong> illustre l'expertise de{" "}
-            {site.shortName} en matière d'études de structures et de suivi de chantier à Lomé, Togo.
+            en <strong className="text-navy">{project.year}</strong> illustre l&apos;expertise de{" "}
+            {site.shortName} en matière d&apos;études de structures et de suivi de chantier à Lomé, Togo.
             Chaque ouvrage est conçu pour allier solidité, durabilité et respect des normes
             techniques en vigueur.
           </p>

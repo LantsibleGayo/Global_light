@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { ContactSection } from "@/components/contact/contact-section";
+import { PageSection } from "@/components/PageSection";
 import { site } from "@/config/site";
 
 export const metadata: Metadata = {
@@ -21,7 +22,9 @@ export const metadata: Metadata = {
 export default function ContactPage() {
   return (
     <main id="contenu" className="flex flex-1 flex-col">
-      <ContactSection headingLevel="h1" />
+      <PageSection>
+        <ContactSection headingLevel="h1" />
+      </PageSection>
     </main>
   );
 }

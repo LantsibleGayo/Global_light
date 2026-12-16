@@ -1,12 +1,12 @@
 import Link from "next/link";
+import { Reveal, RevealStagger, RevealStaggerItem } from "@/components/Reveal";
 import { site } from "@/config/site";
 
 export function Services() {
   return (
     <section
-      id="services"
       aria-labelledby="services-title"
-      className="relative isolate bg-paper pb-16 pt-16 lg:pb-24 lg:pt-20"
+      className="relative isolate bg-paper pb-16 pt-16 lg:pb-24 lg:pt-24"
     >
       <div
         aria-hidden="true"
@@ -68,54 +68,52 @@ export function Services() {
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-navy/10 to-transparent"
-      />
-      <div
-        aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-white to-transparent"
       />
 
       <div className="container-page relative z-10">
-        <div>
-          <p className="section-kicker reveal reveal-kicker font-body text-[14px] font-semibold uppercase tracking-[0.14em] text-blue">
-            {site.sectionKickers.services}
-          </p>
+        <Reveal>
           <h2
             id="services-title"
-            className="reveal reveal-title mt-2 text-h2 font-extrabold text-navy"
+            className="text-h2 font-extrabold text-navy"
           >
             Nos services
           </h2>
-        </div>
+        </Reveal>
 
-        <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:mt-14 lg:grid-cols-3">
+        <RevealStagger
+          as="ul"
+          className="mt-10 grid gap-6 sm:grid-cols-2 lg:mt-14 lg:grid-cols-3"
+          stagger={0.1}
+          delayChildren={0.08}
+        >
           {site.services.map((service, index) => (
-            <li
+            <RevealStaggerItem
+              as="li"
+              scale={0.96}
               key={service.slug}
-              className="flex flex-col"
             >
               <article
-                style={{ "--i": index } as React.CSSProperties}
-                className="reveal reveal-card flex h-full flex-col rounded-2xl border border-white/15 bg-navy p-5 shadow-lg shadow-navy/15 transition-transform duration-[450ms] hover:-translate-y-1.5 hover:rotate-[-0.6deg] hover:bg-navy-deep motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:p-6"
+                className="flex h-full flex-col rounded-2xl border border-white/15 bg-navy p-7 shadow-lg shadow-navy/15 transition-transform duration-[450ms] hover:-translate-y-1.5 hover:bg-navy-deep motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:p-8"
               >
                 <span
                   aria-hidden="true"
-                  className="service-number font-display text-4xl font-extrabold leading-none text-yellow"
+                  className="service-number font-display text-6xl font-extrabold leading-none text-yellow"
                 >
                   {String(index + 1).padStart(2, "0")}
                 </span>
 
-                <h3 className="mt-3 font-display text-lg font-extrabold text-white">
+                <h3 className="mt-5 font-display text-2xl font-extrabold text-white">
                   {service.title}
                 </h3>
-                <p className="mt-2 text-sm leading-relaxed text-white/90">
+                <p className="mt-3 text-base leading-[1.5] text-white/90">
                   {service.summary}
                 </p>
 
                 {service.href ? (
                   <Link
                     href={service.href}
-                    className="mt-auto inline-flex min-h-10 items-center gap-2 pt-4 font-body text-sm font-semibold text-yellow hover:underline"
+                    className="mt-auto inline-flex min-h-12 items-center gap-2 pt-5 font-body text-base font-semibold text-yellow hover:underline"
                   >
                     En savoir plus
                     <svg
@@ -134,9 +132,9 @@ export function Services() {
                   </Link>
                 ) : null}
               </article>
-            </li>
+            </RevealStaggerItem>
           ))}
-        </ul>
+        </RevealStagger>
       </div>
     </section>
   );

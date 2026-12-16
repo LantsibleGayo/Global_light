@@ -23,7 +23,12 @@ export function WhatsAppQrCode() {
   const viewBoxSize = size + QUIET_ZONE * 2;
 
   return (
-    <div className="hidden shrink-0 rounded-xl border border-border-subtle bg-white p-2 sm:block">
+    <div
+      data-anim="fade-in"
+      data-delay="0.1"
+      data-duration="0.6"
+      className="hidden shrink-0 rounded-xl border border-border-subtle bg-white p-2 sm:block"
+    >
       <svg
         role="img"
         aria-label="QR code pour écrire sur WhatsApp"

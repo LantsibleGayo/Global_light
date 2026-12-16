@@ -9,6 +9,7 @@ export const dynamic = "force-dynamic";
 const MAX_BODY_BYTES = 8_192;
 const UNAVAILABLE_MESSAGE =
   "Service momentanément indisponible, écrivez-nous sur WhatsApp.";
+const DEST_EMAIL = "lantsiblegayo9@gmail.com";
 
 function clientIp(request: Request): string {
   const forwarded = request.headers.get("x-forwarded-for");
@@ -23,11 +24,42 @@ function stripHeaderBreaks(value: string): string {
   return value.replace(/[\r\n]+/g, " ").trim();
 }
 
-/**
- * Envoie un message WhatsApp au propriétaire via CallMeBot.
- * Activation (une seule fois) : envoyer "I allow callmebot to send me messages"
- * au +34 644 61 97 99 sur WhatsApp pour obtenir votre apikey.
- */
+/** Envoie un email via Resend (API REST, aucune dépendance npm). */
+async function sendEmail(
+  apiKey: string,
+  name: string,
+  phone: string,
+  message: string,
+): Promise<void> {
+  const response = await fetch("https://api.resend.com/emails", {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${apiKey}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      from: "Site BG Structure <onboarding@resend.dev>",
+      to: [DEST_EMAIL],
+      subject: `Nouvelle demande de ${name}`,
+      html: `
+        <h2>Nouvelle demande — BG Structure Engineering</h2>
+        <p><strong>Nom :</strong> ${name}</p>
+        <p><strong>Téléphone :</strong> ${phone}</p>
+        <hr/>
+        <p><strong>Projet :</strong></p>
+        <p>${message.replace(/\n/g, "<br/>")}</p>
+      `,
+      text: `Nom : ${name}\nTéléphone : ${phone}\n\nProjet :\n${message}`,
+    }),
+    signal: AbortSignal.timeout(10_000),
+  });
+  if (!response.ok) {
+    const body = await response.text();
+    throw new Error(`Resend error ${response.status}: ${body}`);
+  }
+}
+
+/** Envoie un message WhatsApp via CallMeBot (conservé en canal de secours). */
 async function sendWhatsApp(phone: string, apiKey: string, message: string): Promise<void> {
   const encoded = encodeURIComponent(message);
   const url = `https://api.callmebot.com/whatsapp.php?phone=${phone}&text=${encoded}&apikey=${apiKey}`;
@@ -92,33 +124,55 @@ export async function POST(request: Request) {
     );
   }
 
-  const ownerPhone  = process.env.CALLMEBOT_PHONE;   // ex. 22873205201 (sans +)
-  const callMeBotKey = process.env.CALLMEBOT_APIKEY; // clé reçue de CallMeBot
+  const safeName    = stripHeaderBreaks(parsed.data.name).slice(0, 80);
+  const safePhone   = stripHeaderBreaks(parsed.data.phone).slice(0, 20);
+  const safeMessage = parsed.data.message.slice(0, 500);
 
-  if (!ownerPhone || !callMeBotKey) {
+  const resendKey   = process.env.RESEND_API_KEY;
+  const ownerPhone  = process.env.CALLMEBOT_PHONE;
+  const callMeBotKey = process.env.CALLMEBOT_APIKEY;
+
+  // Au moins un canal doit être configuré
+  if (!resendKey && (!ownerPhone || !callMeBotKey)) {
     return NextResponse.json(
       { ok: false, error: UNAVAILABLE_MESSAGE },
       { status: 503 },
     );
   }
 
-  const safeName    = stripHeaderBreaks(parsed.data.name).slice(0, 80);
-  const safePhone   = stripHeaderBreaks(parsed.data.phone).slice(0, 20);
-  const safeMessage = parsed.data.message.slice(0, 500);
+  const errors: string[] = [];
 
-  const whatsappMessage = [
-    "📋 *Nouvelle demande — site BG*",
-    "",
-    `👤 Nom : ${safeName}`,
-    `📞 Tél : ${safePhone}`,
-    "",
-    `💬 Projet :`,
-    safeMessage,
-  ].join("\n");
+  // Canal 1 — Email via Resend
+  if (resendKey) {
+    try {
+      await sendEmail(resendKey, safeName, safePhone, safeMessage);
+    } catch (err) {
+      errors.push(String(err));
+    }
+  }
 
-  try {
-    await sendWhatsApp(ownerPhone, callMeBotKey, whatsappMessage);
-  } catch {
+  // Canal 2 — WhatsApp via CallMeBot (si configuré)
+  if (ownerPhone && callMeBotKey) {
+    const whatsappMessage = [
+      "📋 *Nouvelle demande — site BG*",
+      "",
+      `👤 Nom : ${safeName}`,
+      `📞 Tél : ${safePhone}`,
+      "",
+      "💬 Projet :",
+      safeMessage,
+    ].join("\n");
+
+    try {
+      await sendWhatsApp(ownerPhone, callMeBotKey, whatsappMessage);
+    } catch (err) {
+      errors.push(String(err));
+    }
+  }
+
+  // Succès si au moins un canal a fonctionné
+  const configured = (resendKey ? 1 : 0) + (ownerPhone && callMeBotKey ? 1 : 0);
+  if (errors.length >= configured) {
     return NextResponse.json(
       { ok: false, error: UNAVAILABLE_MESSAGE },
       { status: 503 },

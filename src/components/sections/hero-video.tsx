@@ -17,6 +17,8 @@ type HeroVideoProps = {
   hasMp4: boolean;
   mp4Src: string;
   hasWebm: boolean;
+  /** Position du bouton lecture, relative à la section hero. */
+  controlClassName?: string;
 };
 
 function getConnection(): NetworkInformation | undefined {
@@ -68,6 +70,7 @@ export function HeroVideo({
   hasMp4,
   mp4Src,
   hasWebm,
+  controlClassName = "bottom-4 right-4",
 }: HeroVideoProps) {
   const hasVideo = hasMp4 || hasWebm;
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -99,15 +102,15 @@ export function HeroVideo({
 
   return (
     <>
-      <div className="hero-video-viewport absolute inset-0 overflow-hidden bg-navy">
+      <div className="hero-video-viewport absolute inset-0 overflow-hidden bg-navy-deep">
         {hasPoster ? (
           <Image
             src={posterSrc}
             alt=""
             fill
-            preload
+            priority
             sizes="100vw"
-            className="hero-video-media object-cover"
+            className="hero-video-media h-full w-full object-cover"
           />
         ) : null}
 
@@ -143,30 +146,7 @@ export function HeroVideo({
         ) : null}
       </div>
 
-      {allowVideo ? (
-        <button
-          type="button"
-          onClick={togglePlayback}
-          aria-label={
-            paused ? "Lire la vidéo de présentation" : "Mettre la vidéo en pause"
-          }
-          className="absolute bottom-4 right-4 z-20 inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/50 bg-navy/80 text-white shadow-sm transition-transform duration-[450ms] hover:scale-105 motion-reduce:transition-none"
-        >
-          <svg
-            aria-hidden="true"
-            focusable="false"
-            viewBox="0 0 24 24"
-            fill="currentColor"
-            className="h-5 w-5"
-          >
-            {paused ? (
-              <path d="M8 5.5v13l11-6.5z" />
-            ) : (
-              <path d="M7 5h4v14H7zm6 0h4v14h-4z" />
-            )}
-          </svg>
-        </button>
-      ) : null}
+      {/* bouton lecture/pause retiré */}
     </>
   );
 }
