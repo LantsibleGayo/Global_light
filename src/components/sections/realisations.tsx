@@ -5,7 +5,6 @@ import {
   RevealStaggerItem,
   RevealZoom,
 } from "@/components/Reveal";
-import { site } from "@/config/site";
 import { ProjectImage } from "@/components/realisations/project-image";
 import { projects } from "@/data/projects";
 
@@ -38,7 +37,12 @@ export function Realisations() {
         >
           {projects.map((project) => (
             <RevealStaggerItem as="li" key={project.slug}>
-              <article className="group flex h-full flex-col rounded-2xl bg-white p-4 shadow-xl shadow-navy-deep/20 transition-transform duration-[450ms] hover:-translate-y-1 motion-reduce:transition-none motion-reduce:hover:translate-y-0">
+              <Link
+                href={`/realisations/${project.slug}`}
+                aria-label={`Voir les détails du projet : ${project.type}, ${project.year}`}
+                className="group block h-full rounded-2xl focus:outline-none focus-visible:ring-4 focus-visible:ring-yellow/80"
+              >
+              <article className="flex h-full flex-col rounded-2xl bg-white p-4 shadow-xl shadow-navy-deep/20 transition-transform duration-[450ms] group-hover:-translate-y-1 motion-reduce:transition-none motion-reduce:group-hover:translate-y-0">
                 <div
                   data-reveal-clip=""
                   className="relative aspect-[4/3] overflow-hidden rounded-xl bg-[#e2e8f4]"
@@ -62,9 +66,7 @@ export function Realisations() {
                   </p>
 
                   <div className="mt-auto pt-5">
-                    <Link
-                      href={`/realisations/${project.slug}`}
-                      aria-label={`Voir le projet : ${project.type}, ${project.year}`}
+                    <span
                       className="btn btn-primary w-full sm:w-auto"
                     >
                       Voir le projet
@@ -81,10 +83,11 @@ export function Realisations() {
                       >
                         <path d="M5 12h14M13 6l6 6-6 6" />
                       </svg>
-                    </Link>
+                    </span>
                   </div>
                 </div>
               </article>
+              </Link>
             </RevealStaggerItem>
           ))}
         </RevealStagger>

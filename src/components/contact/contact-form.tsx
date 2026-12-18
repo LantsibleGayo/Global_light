@@ -9,7 +9,7 @@ type Status = "idle" | "loading" | "success" | "error";
 
 function fieldClass(hasError: boolean): string {
   const base =
-    "w-full rounded-xl border bg-gray-50 px-3.5 py-2.5 text-[15px] text-navy placeholder:text-muted/60 transition-[border-color,box-shadow] duration-200 focus:outline-none";
+    "w-full rounded-xl border bg-gray-50 px-3.5 py-2.5 text-[16px] font-semibold text-navy placeholder:text-[15px] placeholder:font-medium placeholder:text-muted/60 transition-[border-color,box-shadow] duration-200 focus:outline-none";
   return hasError
     ? `${base} border-red-400 focus:border-red-500 focus:ring-2 focus:ring-red-200`
     : `${base} border-border-subtle focus:border-blue focus:ring-2 focus:ring-blue/20`;
@@ -136,7 +136,7 @@ export function ContactForm() {
 
       {/* Nom */}
       <div>
-        <label htmlFor="contact-name" className="mb-1.5 block text-[13px] font-semibold uppercase tracking-wide text-navy/70">
+        <label htmlFor="contact-name" className="mb-1.5 block text-[14px] font-extrabold text-navy">
           Nom complet
         </label>
         <div className="relative">
@@ -154,12 +154,12 @@ export function ContactForm() {
             className={`pl-9 ${fieldClass(Boolean(errors.name))}`}
           />
         </div>
-        {errors.name && <p id="err-name" className="mt-1 text-[13px] text-red-500">{errors.name}</p>}
+        {errors.name && <p id="err-name" className="mt-1 text-[14px] font-bold text-red-500">{errors.name}</p>}
       </div>
 
       {/* Téléphone */}
       <div>
-        <label htmlFor="contact-phone" className="mb-1.5 block text-[13px] font-semibold uppercase tracking-wide text-navy/70">
+        <label htmlFor="contact-phone" className="mb-1.5 block text-[14px] font-extrabold text-navy">
           Téléphone
         </label>
         <div className="relative">
@@ -177,12 +177,12 @@ export function ContactForm() {
             className={`pl-9 ${fieldClass(Boolean(errors.phone))}`}
           />
         </div>
-        {errors.phone && <p id="err-phone" className="mt-1 text-[13px] text-red-500">{errors.phone}</p>}
+        {errors.phone && <p id="err-phone" className="mt-1 text-[14px] font-bold text-red-500">{errors.phone}</p>}
       </div>
 
       {/* Projet */}
       <div>
-        <label htmlFor="contact-message" className="mb-1.5 block text-[13px] font-semibold uppercase tracking-wide text-navy/70">
+        <label htmlFor="contact-message" className="mb-1.5 block text-[14px] font-extrabold text-navy">
           Votre projet
         </label>
         <textarea
@@ -191,9 +191,9 @@ export function ContactForm() {
           placeholder="Décrivez votre projet, le type de bâtiment, le lieu…"
           aria-invalid={errors.message ? true : undefined}
           aria-describedby={errors.message ? "err-message" : undefined}
-          className={fieldClass(Boolean(errors.message))}
+          className={`${fieldClass(Boolean(errors.message))} min-h-[84px] resize-y text-[16px] font-bold`}
         />
-        {errors.message && <p id="err-message" className="mt-1 text-[13px] text-red-500">{errors.message}</p>}
+        {errors.message && <p id="err-message" className="mt-1 text-[14px] font-bold text-red-500">{errors.message}</p>}
       </div>
 
       {/* Erreur globale */}

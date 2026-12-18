@@ -4,9 +4,9 @@ import Image from "next/image";
 import { site } from "@/config/site";
 import { WhatsAppQrCode } from "@/components/contact/whatsapp-qr";
 
-const MAP_SRC = "/images/carte-lome.webp";
+const MAP_SRC = "/images/carte-lome-djagble.png";
 const MAP_ALT = "Carte statique de Lomé, Togo";
-const MAP_FILE = path.join(process.cwd(), "public", "images", "carte-lome.webp");
+const MAP_FILE = path.join(process.cwd(), "public", "images", "carte-lome-djagble.png");
 
 const mapsUrl = "https://maps.app.goo.gl/qXJrch3P2JAiCo4x9";
 
@@ -84,8 +84,8 @@ function MapVisual() {
 
 export function ContactCard() {
   return (
-    <div className="overflow-hidden rounded-[20px] border border-blue/15 bg-white shadow-[0_24px_60px_-30px_rgba(11,42,111,0.35)]">
-      <div className="relative aspect-[9/5] w-full overflow-hidden bg-[#e2e8f4]">
+    <div className="flex h-full flex-col overflow-hidden rounded-[20px] border border-blue/15 bg-white shadow-[0_24px_60px_-30px_rgba(11,42,111,0.35)]">
+      <div className="relative aspect-[9/5] w-full flex-none overflow-hidden bg-[#e2e8f4]">
         <a
           href={mapsUrl}
           target="_blank"
@@ -148,7 +148,7 @@ export function ContactCard() {
         </a>
       </div>
 
-      <div className="flex flex-col gap-6 p-6 sm:flex-row sm:items-start sm:justify-between sm:p-8">
+      <div className="flex flex-1 flex-col gap-6 p-6 sm:flex-row sm:items-start sm:justify-between sm:p-8">
         <ul
           data-anim="stagger"
           data-stagger="0.1"
