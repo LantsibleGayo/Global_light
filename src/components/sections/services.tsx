@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { Reveal, RevealStagger, RevealStaggerItem } from "@/components/Reveal";
 import { site } from "@/config/site";
 
@@ -109,28 +108,6 @@ export function Services() {
                 <p className="mt-3 text-base leading-[1.5] text-white/90">
                   {service.summary}
                 </p>
-
-                {service.href ? (
-                  <Link
-                    href={service.href}
-                    className="mt-auto inline-flex min-h-12 items-center gap-2 pt-5 font-body text-base font-semibold text-yellow hover:underline"
-                  >
-                    En savoir plus
-                    <svg
-                      aria-hidden="true"
-                      focusable="false"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      className="h-5 w-5"
-                    >
-                      <path d="M5 12h14M13 6l6 6-6 6" />
-                    </svg>
-                  </Link>
-                ) : null}
               </article>
             </RevealStaggerItem>
           ))}

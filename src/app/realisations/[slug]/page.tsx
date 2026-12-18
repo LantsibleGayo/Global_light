@@ -81,7 +81,9 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
         images={[
           { image: project.image, alt: project.alt },
           ...(project.gallery ?? []),
-        ]}
+        ].filter((img, index, arr) =>
+          arr.findIndex((i) => i.image === img.image) === index
+        )}
         className="lg:max-w-4xl lg:mx-auto"
       />
 

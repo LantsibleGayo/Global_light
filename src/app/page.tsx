@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Hero } from "@/components/sections/hero";
+import { MotPdg } from "@/components/sections/mot-pdg";
 import { Services } from "@/components/sections/services";
 import { Realisations } from "@/components/sections/realisations";
 import { Formation } from "@/components/sections/formation";
@@ -17,6 +18,7 @@ export default function Home() {
     <main id="contenu" className="flex flex-1 flex-col">
       <section id="accueil">
         <Hero />
+        <MotPdg />
       </section>
       <section id="services">
         <Services />

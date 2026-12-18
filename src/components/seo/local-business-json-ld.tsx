@@ -46,7 +46,7 @@ export function LocalBusinessJsonLd() {
           "@type": "Service",
           name: service.title,
           description: service.summary,
-          url: `${baseUrl}${service.href ?? "/services"}`,
+          url: `${baseUrl}/#services`,
         },
       })),
     },

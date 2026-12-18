@@ -8,188 +8,108 @@ export type Project = {
   gallery?: { image: string; alt: string }[];
 };
 
-// À CONFIRMER : projets d'exemple, à remplacer par les réalisations réelles.
 export const projects = [
-  // À CONFIRMER
   {
-    slug: "centre-de-formation",
-    title: "Centre de formation",
-    type: "Centre de formation",
+    slug: "projet-1",
+    title: "Projet 1",
+    type: "Réalisation BTP",
     year: 2024,
-    image: "/images/Campus Jefo.jpeg",
-    alt: "Vue extérieure du campus",
+    image: "/images/Projet 1/projet1.jpeg",
+    alt: "Vue principale du projet 1",
     gallery: [
-      {
-        image: "/images/Campus Jefo.jpeg",
-        alt: "Vue extérieure du campus",
-      },
-      {
-        image: "/images/Campus Jefo(1).jpeg",
-        alt: "Salle de réunion du campus",
-      },
-      {
-        image: "/images/Campus Jefo(2).jpeg",
-        alt: "Espace d'accueil du campus",
-      },
-      {
-        image: "/images/Campus Jefo(3).jpeg",
-        alt: "Espace de travail du campus",
-      },
-      {
-        image: "/images/Campus Jefo(4).jpeg",
-        alt: "Façade du campus",
-      },
+      { image: "/images/Projet 1/projet 2.jpeg", alt: "Vue 2 du projet 1" },
+      { image: "/images/Projet 1/projet 3.jpeg", alt: "Vue 3 du projet 1" },
+      { image: "/images/Projet 1/projet 4.jpeg", alt: "Vue 4 du projet 1" },
+      { image: "/images/Projet 1/projet 5.jpeg", alt: "Vue 5 du projet 1" },
+      { image: "/images/Projet 1/projet 6.jpeg", alt: "Vue 6 du projet 1" },
     ],
   },
-  // À CONFIRMER
   {
-    slug: "immeuble-residentiel",
-    title: "Immeuble résidentiel",
-    type: "Immeuble résidentiel",
-    year: 2023,
-    image: "/images/realisations/immeuble-residentiel-1.jpg",
-    alt: "Vue 1 de l'immeuble résidentiel",
+    slug: "projet-2",
+    title: "Projet 2",
+    type: "Réalisation BTP",
+    year: 2024,
+    image: "/images/Projet 2/Projet 1.jpeg",
+    alt: "Vue principale du projet 2",
     gallery: [
-      {
-        image: "/images/realisations/immeuble-residentiel-1.jpg",
-        alt: "Vue 1 de l'immeuble résidentiel",
-      },
-      {
-        image: "/images/realisations/immeuble-residentiel-2.jpg",
-        alt: "Vue 2 de l'immeuble résidentiel",
-      },
-      {
-        image: "/images/realisations/immeuble-residentiel-3.jpg",
-        alt: "Vue 3 de l'immeuble résidentiel",
-      },
-      {
-        image: "/images/realisations/immeuble-residentiel-4.jpg",
-        alt: "Vue 4 de l'immeuble résidentiel",
-      },
-      {
-        image: "/images/realisations/immeuble-residentiel-5.jpg",
-        alt: "Vue 5 de l'immeuble résidentiel",
-      },
+      { image: "/images/Projet 2/Projet 2.jpeg", alt: "Vue 2 du projet 2" },
+      { image: "/images/Projet 2/Projet 3.jpeg", alt: "Vue 3 du projet 2" },
+      { image: "/images/Projet 2/Projet 4.jpeg", alt: "Vue 4 du projet 2" },
+      { image: "/images/Projet 2/Projet 5.jpeg", alt: "Vue 5 du projet 2" },
+      { image: "/images/Projet 2/Projet 6.jpeg", alt: "Vue 6 du projet 2" },
+      { image: "/images/Projet 2/Projet 7.jpeg", alt: "Vue 7 du projet 2" },
     ],
   },
-  // À CONFIRMER
   {
-    slug: "ecole-primaire",
-    title: "École primaire",
-    type: "École primaire",
-    year: 2022,
-    image: "/images/realisations/ecole-primaire-1.jpg",
-    alt: "Vue 1 de l'école primaire",
+    slug: "projet-3",
+    title: "Projet 3",
+    type: "Réalisation BTP",
+    year: 2024,
+    image: "/images/Projet 3/Projet 1.png",
+    alt: "Vue principale du projet 3",
     gallery: [
-      {
-        image: "/images/realisations/ecole-primaire-1.jpg",
-        alt: "Vue 1 de l'école primaire",
-      },
-      {
-        image: "/images/realisations/ecole-primaire-2.jpg",
-        alt: "Vue 2 de l'école primaire",
-      },
-      {
-        image: "/images/realisations/ecole-primaire-3.jpg",
-        alt: "Vue 3 de l'école primaire",
-      },
-      {
-        image: "/images/realisations/ecole-primaire-4.jpg",
-        alt: "Vue 4 de l'école primaire",
-      },
-      {
-        image: "/images/realisations/ecole-primaire-5.jpg",
-        alt: "Vue 5 de l'école primaire",
-      },
+      { image: "/images/Projet 3/Projet 2.png",  alt: "Vue 2 du projet 3" },
+      { image: "/images/Projet 3/Projet 3.png",  alt: "Vue 3 du projet 3" },
+      { image: "/images/Projet 3/Projet 4.png",  alt: "Vue 4 du projet 3" },
+      { image: "/images/Projet 3/Projet 5.png",  alt: "Vue 5 du projet 3" },
+      { image: "/images/Projet 3/Projet 6.jpeg", alt: "Vue 6 du projet 3" },
+      { image: "/images/Projet 3/Projet 7.jpeg", alt: "Vue 7 du projet 3" },
+      { image: "/images/Projet 3/Projet 8.jpeg", alt: "Vue 8 du projet 3" },
     ],
   },
-  // À CONFIRMER
   {
-    slug: "ouvrage-dart",
-    title: "Ouvrage d'art",
-    type: "Ouvrage d'art",
-    year: 2021,
-    image: "/images/art 1.jpeg",
-    alt: "Vue de l'ouvrage d'art",
+    slug: "projet-4",
+    title: "Projet 4",
+    type: "Réalisation BTP",
+    year: 2024,
+    image: "/images/Projet 4/Projet 1.jpeg",
+    alt: "Vue principale du projet 4",
     gallery: [
-      {
-        image: "/images/art 1.jpeg",
-        alt: "Vue extérieure de l'ouvrage d'art",
-      },
-      {
-        image: "/images/art 2.jpeg",
-        alt: "Détail de l'ouvrage d'art",
-      },
-      {
-        image: "/images/art 3",
-        alt: "Autre vue de l'ouvrage d'art",
-      },
+      { image: "/images/Projet 4/Projet 2.jpeg", alt: "Vue 2 du projet 4" },
+      { image: "/images/Projet 4/Projet 3.jpeg", alt: "Vue 3 du projet 4" },
+      { image: "/images/Projet 4/Projet 4.jpeg", alt: "Vue 4 du projet 4" },
+      { image: "/images/Projet 4/Projet 5.jpeg", alt: "Vue 5 du projet 4" },
+      { image: "/images/Projet 4/Projet 6.jpeg", alt: "Vue 6 du projet 4" },
     ],
   },
-  // À CONFIRMER
   {
-    slug: "batiment-administratif",
-    title: "Bâtiment administratif",
-    type: "Bâtiment administratif",
-    year: 2020,
-    image: "/images/batiment 1.jpeg",
-    alt: "Vue extérieure du bâtiment",
+    slug: "projet-5",
+    title: "Projet 5",
+    type: "Réalisation BTP",
+    year: 2024,
+    image: "/images/Projet 5/projet 1.jpeg",
+    alt: "Vue principale du projet 5",
     gallery: [
-      {
-        image: "/images/batiment 1.jpeg",
-        alt: "Vue extérieure du bâtiment",
-      },
-      {
-        image: "/images/batiment 2.jpeg",
-        alt: "Vue intérieure du bâtiment",
-      },
-      {
-        image: "/images/batiment 3.jpeg",
-        alt: "Vue intérieure du bâtiment",
-      },
-      {
-        image: "/images/batiment 4.jpeg",
-        alt: "Vue intérieure du bâtiment",
-      },
-      {
-        image: "/images/batiment 5.jpeg",
-        alt: "Vue intérieure du bâtiment",
-      },
+      { image: "/images/Projet 5/projet 2.jpeg", alt: "Vue 2 du projet 5" },
+      { image: "/images/Projet 5/projet 3.jpeg", alt: "Vue 3 du projet 5" },
+      { image: "/images/Projet 5/projet 4.jpeg", alt: "Vue 4 du projet 5" },
+      { image: "/images/Projet 5/projet 5.jpeg", alt: "Vue 5 du projet 5" },
+      { image: "/images/Projet 5/projet 6.jpeg", alt: "Vue 6 du projet 5" },
+      { image: "/images/Projet 5/projet 7.jpeg", alt: "Vue 7 du projet 5" },
+      { image: "/images/Projet 5/projet 8.jpeg", alt: "Vue 8 du projet 5" },
+      { image: "/images/Projet 5/projet 9.jpeg", alt: "Vue 9 du projet 5" },
     ],
   },
-  // À CONFIRMER
   {
-    slug: "logements-sociaux",
-    title: "Logements sociaux",
-    type: "Logements sociaux",
-    year: 2019,
-    image: "/images/residentiel",
-    alt: "Vue extérieure d'un logement résidentiel",
+    slug: "projet-6",
+    title: "Projet 6",
+    type: "Réalisation BTP",
+    year: 2024,
+    image: "/images/Projet 6/projet 1.jpeg",
+    alt: "Vue principale du projet 6",
     gallery: [
-      {
-        image: "/images/residentiel",
-        alt: "Vue extérieure d'un logement résidentiel",
-      },
-      {
-        image: "/images/residentiel2",
-        alt: "Vue extérieure d'un logement résidentiel",
-      },
-      {
-        image: "/images/residentiel3",
-        alt: "Vue extérieure d'un logement résidentiel",
-      },
-      {
-        image: "/images/reidentiel4",
-        alt: "Vue extérieure d'un logement résidentiel",
-      },
-      {
-        image: "/images/residentiel5",
-        alt: "Vue extérieure d'un logement résidentiel",
-      },
+      { image: "/images/Projet 6/Projet 2.jpeg", alt: "Vue 2 du projet 6" },
+      { image: "/images/Projet 6/Projet 3.jpeg", alt: "Vue 3 du projet 6" },
+      { image: "/images/Projet 6/Projet 4.jpeg", alt: "Vue 4 du projet 6" },
+      { image: "/images/Projet 6/Projet 5.jpeg", alt: "Vue 5 du projet 6" },
+      { image: "/images/Projet 6/Projet 6.jpeg", alt: "Vue 6 du projet 6" },
+      { image: "/images/Projet 6/Projet 7.jpeg", alt: "Vue 7 du projet 6" },
+      { image: "/images/Projet 6/Projet 8.jpeg", alt: "Vue 8 du projet 6" },
+      { image: "/images/Projet 6/Projet 9.jpeg", alt: "Vue 9 du projet 6" },
     ],
   },
 ] satisfies Project[];
 
 export function getProject(slug: string): Project | undefined {
-  return projects.find((project) => project.slug === slug);
+  return projects.find((p) => p.slug === slug);
 }

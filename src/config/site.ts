@@ -105,35 +105,34 @@ export const site = {
   },
   services: [
     {
-      slug: "etudes-conception",
-      title: "Études & Conception",
-      summary: "Calculs et plans d'exécution",
+      slug: "construction-renovation",
+      title: "Construction & Rénovation",
+      summary: "Gros œuvre, génie civil et sous-traitance BTP",
+    },
+    {
+      slug: "etudes-plans",
+      title: "Études & Plans",
+      summary: "Études techniques, métrés, plans architecturaux et structurels",
     },
     {
       slug: "suivi-controle",
       title: "Suivi & Contrôle",
-      summary: "Suivi de chantier et contrôle qualité",
+      summary: "Suivi et contrôle des travaux",
     },
     {
-      slug: "conseils-assistance",
-      title: "Conseils & Assistance",
-      summary: "Conseils techniques adaptés à votre projet",
+      slug: "diagnostic-pathologies",
+      title: "Diagnostic & Pathologies",
+      summary: "Diagnostic des bâtiments et de leurs désordres",
     },
     {
-      slug: "solutions-durables",
-      title: "Solutions durables",
-      summary: "Des structures fiables et durables",
+      slug: "revetements-sols",
+      title: "Revêtements de sols",
+      summary: "Résine époxy, sols autonivelants, industriels, protection et finition",
     },
     {
-      slug: "formation",
-      title: "Formation",
-      summary: "Formation pratique en génie civil",
-      href: "/formation",
-    },
-    {
-      slug: "expertise-diagnostic-structurel",
-      title: "Expertise & Diagnostic structurel",
-      summary: "Diagnostic et renforcement de structures",
+      slug: "etancheite",
+      title: "Étanchéité",
+      summary: "Toitures, terrasses, dalles, réservoirs et infiltrations d'eau",
     },
   ] satisfies Service[],
   formation: {

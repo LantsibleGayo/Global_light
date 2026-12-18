@@ -1,0 +1,915 @@
+
+> bright-global@0.1.0 dev
+> next dev
+
+▲ Next.js 16.4.3 (Turbopack)
+- Local:         http://localhost:3000
+- Network:       http://192.168.0.112:3000
+- Environments: .env.local
+✓ Ready in 911ms
+✓ Running next.config.ts took 60ms
+
+○ Compiling / ...
+⚠ [next]/internal/font/google/architects_daughter_d6002a42.module.css
+Warning: Error while requesting resource
+There was an issue establishing a connection while requesting https://fonts.googleapis.com/css2?family=Architects+Daughter:wght@400&display=swap
+
+Import trace:
+  Server Component:
+    [next]/internal/font/google/architects_daughter_d6002a42.module.css
+    [next]/internal/font/google/architects_daughter_d6002a42.js
+    ./src/app/layout.tsx
+
+
+⚠ [next]/internal/font/google/archivo_520d0072.module.css
+Warning: Error while requesting resource
+There was an issue establishing a connection while requesting https://fonts.googleapis.com/css2?family=Archivo:wght@100..900&display=swap
+
+Import trace:
+  Server Component:
+    [next]/internal/font/google/archivo_520d0072.module.css
+    [next]/internal/font/google/archivo_520d0072.js
+    ./src/app/layout.tsx
+
+
+⚠ [next]/internal/font/google/source_sans_3_9ad7ec47.module.css
+Warning: Error while requesting resource
+There was an issue establishing a connection while requesting https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@200..900&display=swap
+
+Import trace:
+  Server Component:
+    [next]/internal/font/google/source_sans_3_9ad7ec47.module.css
+    [next]/internal/font/google/source_sans_3_9ad7ec47.js
+    ./src/app/layout.tsx
+
+
+⚠ [next]/internal/font/google/architects_daughter_d6002a42.module.css
+Warning: next/font: warning:
+Failed to download Architects Daughter from Google Fonts. Using a fallback font instead.
+If you are offline or behind a proxy, self-host the font with next/font/local, or set HTTP_PROXY/HTTPS_PROXY so Next.js can reach fonts.googleapis.com.
+
+Import trace:
+  Server Component:
+    [next]/internal/font/google/architects_daughter_d6002a42.module.css
+    [next]/internal/font/google/architects_daughter_d6002a42.js
+    ./src/app/layout.tsx
+
+
+⚠ [next]/internal/font/google/archivo_520d0072.module.css
+Warning: next/font: warning:
+Failed to download Archivo from Google Fonts. Using a fallback font instead.
+If you are offline or behind a proxy, self-host the font with next/font/local, or set HTTP_PROXY/HTTPS_PROXY so Next.js can reach fonts.googleapis.com.
+
+Import trace:
+  Server Component:
+    [next]/internal/font/google/archivo_520d0072.module.css
+    [next]/internal/font/google/archivo_520d0072.js
+    ./src/app/layout.tsx
+
+
+⚠ [next]/internal/font/google/source_sans_3_9ad7ec47.module.css
+Warning: next/font: warning:
+Failed to download Source Sans 3 from Google Fonts. Using a fallback font instead.
+If you are offline or behind a proxy, self-host the font with next/font/local, or set HTTP_PROXY/HTTPS_PROXY so Next.js can reach fonts.googleapis.com.
+
+Import trace:
+  Server Component:
+    [next]/internal/font/google/source_sans_3_9ad7ec47.module.css
+    [next]/internal/font/google/source_sans_3_9ad7ec47.js
+    ./src/app/layout.tsx
+
+
+ GET / 200 in 731ms (next.js: 292ms, application-code: 439ms)
+⚠ [next]/internal/font/google/architects_daughter_d6002a42.module.css
+Warning: Error while requesting resource
+There was an issue establishing a connection while requesting https://fonts.googleapis.com/css2?family=Architects+Daughter:wght@400&display=swap
+
+Import trace:
+  Server Component:
+    [next]/internal/font/google/architects_daughter_d6002a42.module.css
+    [next]/internal/font/google/architects_daughter_d6002a42.js
+    ./src/app/layout.tsx
+
+
+⚠ [next]/internal/font/google/archivo_520d0072.module.css
+Warning: Error while requesting resource
+There was an issue establishing a connection while requesting https://fonts.googleapis.com/css2?family=Archivo:wght@100..900&display=swap
+
+Import trace:
+  Server Component:
+    [next]/internal/font/google/archivo_520d0072.module.css
+    [next]/internal/font/google/archivo_520d0072.js
+    ./src/app/layout.tsx
+
+
+⚠ [next]/internal/font/google/source_sans_3_9ad7ec47.module.css
+Warning: Error while requesting resource
+There was an issue establishing a connection while requesting https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@200..900&display=swap
+
+Import trace:
+  Server Component:
+    [next]/internal/font/google/source_sans_3_9ad7ec47.module.css
+    [next]/internal/font/google/source_sans_3_9ad7ec47.js
+    ./src/app/layout.tsx
+
+
+⚠ [next]/internal/font/google/architects_daughter_d6002a42.module.css
+Warning: next/font: warning:
+Failed to download Architects Daughter from Google Fonts. Using a fallback font instead.
+If you are offline or behind a proxy, self-host the font with next/font/local, or set HTTP_PROXY/HTTPS_PROXY so Next.js can reach fonts.googleapis.com.
+
+Import trace:
+  Server Component:
+    [next]/internal/font/google/architects_daughter_d6002a42.module.css
+    [next]/internal/font/google/architects_daughter_d6002a42.js
+    ./src/app/layout.tsx
+
+
+⚠ [next]/internal/font/google/archivo_520d0072.module.css
+Warning: next/font: warning:
+Failed to download Archivo from Google Fonts. Using a fallback font instead.
+If you are offline or behind a proxy, self-host the font with next/font/local, or set HTTP_PROXY/HTTPS_PROXY so Next.js can reach fonts.googleapis.com.
+
+Import trace:
+  Server Component:
+    [next]/internal/font/google/archivo_520d0072.module.css
+    [next]/internal/font/google/archivo_520d0072.js
+    ./src/app/layout.tsx
+
+
+⚠ [next]/internal/font/google/source_sans_3_9ad7ec47.module.css
+Warning: next/font: warning:
+Failed to download Source Sans 3 from Google Fonts. Using a fallback font instead.
+If you are offline or behind a proxy, self-host the font with next/font/local, or set HTTP_PROXY/HTTPS_PROXY so Next.js can reach fonts.googleapis.com.
+
+Import trace:
+  Server Component:
+    [next]/internal/font/google/source_sans_3_9ad7ec47.module.css
+    [next]/internal/font/google/source_sans_3_9ad7ec47.js
+    ./src/app/layout.tsx
+
+
+ GET / 200 in 169ms (next.js: 4ms, application-code: 165ms)
+⚠ [next]/internal/font/google/architects_daughter_d6002a42.module.css
+Warning: Error while requesting resource
+There was an issue establishing a connection while requesting https://fonts.googleapis.com/css2?family=Architects+Daughter:wght@400&display=swap
+
+Import trace:
+  Server Component:
+    [next]/internal/font/google/architects_daughter_d6002a42.module.css
+    [next]/internal/font/google/architects_daughter_d6002a42.js
+    ./src/app/layout.tsx
+
+
+⚠ [next]/internal/font/google/archivo_520d0072.module.css
+Warning: Error while requesting resource
+There was an issue establishing a connection while requesting https://fonts.googleapis.com/css2?family=Archivo:wght@100..900&display=swap
+
+Import trace:
+  Server Component:
+    [next]/internal/font/google/archivo_520d0072.module.css
+    [next]/internal/font/google/archivo_520d0072.js
+    ./src/app/layout.tsx
+
+
+⚠ [next]/internal/font/google/source_sans_3_9ad7ec47.module.css
+Warning: Error while requesting resource
+There was an issue establishing a connection while requesting https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@200..900&display=swap
+
+Import trace:
+  Server Component:
+    [next]/internal/font/google/source_sans_3_9ad7ec47.module.css
+    [next]/internal/font/google/source_sans_3_9ad7ec47.js
+    ./src/app/layout.tsx
+
+
+⚠ [next]/internal/font/google/architects_daughter_d6002a42.module.css
+Warning: next/font: warning:
+Failed to download Architects Daughter from Google Fonts. Using a fallback font instead.
+If you are offline or behind a proxy, self-host the font with next/font/local, or set HTTP_PROXY/HTTPS_PROXY so Next.js can reach fonts.googleapis.com.
+
+Import trace:
+  Server Component:
+    [next]/internal/font/google/architects_daughter_d6002a42.module.css
+    [next]/internal/font/google/architects_daughter_d6002a42.js
+    ./src/app/layout.tsx
+
+
+⚠ [next]/internal/font/google/archivo_520d0072.module.css
+Warning: next/font: warning:
+Failed to download Archivo from Google Fonts. Using a fallback font instead.
+If you are offline or behind a proxy, self-host the font with next/font/local, or set HTTP_PROXY/HTTPS_PROXY so Next.js can reach fonts.googleapis.com.
+
+Import trace:
+  Server Component:
+    [next]/internal/font/google/archivo_520d0072.module.css
+    [next]/internal/font/google/archivo_520d0072.js
+    ./src/app/layout.tsx
+
+
+⚠ [next]/internal/font/google/source_sans_3_9ad7ec47.module.css
+Warning: next/font: warning:
+Failed to download Source Sans 3 from Google Fonts. Using a fallback font instead.
+If you are offline or behind a proxy, self-host the font with next/font/local, or set HTTP_PROXY/HTTPS_PROXY so Next.js can reach fonts.googleapis.com.
+
+Import trace:
+  Server Component:
+    [next]/internal/font/google/source_sans_3_9ad7ec47.module.css
+    [next]/internal/font/google/source_sans_3_9ad7ec47.js
+    ./src/app/layout.tsx
+
+
+ GET / 200 in 952ms (next.js: 27ms, application-code: 925ms)
+⚠ [next]/internal/font/google/architects_daughter_d6002a42.module.css
+Warning: Error while requesting resource
+There was an issue establishing a connection while requesting https://fonts.googleapis.com/css2?family=Architects+Daughter:wght@400&display=swap
+
+Import trace:
+  Server Component:
+    [next]/internal/font/google/architects_daughter_d6002a42.module.css
+    [next]/internal/font/google/architects_daughter_d6002a42.js
+    ./src/app/layout.tsx
+
+
+⚠ [next]/internal/font/google/archivo_520d0072.module.css
+Warning: Error while requesting resource
+There was an issue establishing a connection while requesting https://fonts.googleapis.com/css2?family=Archivo:wght@100..900&display=swap
+
+Import trace:
+  Server Component:
+    [next]/internal/font/google/archivo_520d0072.module.css
+    [next]/internal/font/google/archivo_520d0072.js
+    ./src/app/layout.tsx
+
+
+⚠ [next]/internal/font/google/source_sans_3_9ad7ec47.module.css
+Warning: Error while requesting resource
+There was an issue establishing a connection while requesting https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@200..900&display=swap
+
+Import trace:
+  Server Component:
+    [next]/internal/font/google/source_sans_3_9ad7ec47.module.css
+    [next]/internal/font/google/source_sans_3_9ad7ec47.js
+    ./src/app/layout.tsx
+
+
+⚠ [next]/internal/font/google/architects_daughter_d6002a42.module.css
+Warning: next/font: warning:
+Failed to download Architects Daughter from Google Fonts. Using a fallback font instead.
+If you are offline or behind a proxy, self-host the font with next/font/local, or set HTTP_PROXY/HTTPS_PROXY so Next.js can reach fonts.googleapis.com.
+
+Import trace:
+  Server Component:
+    [next]/internal/font/google/architects_daughter_d6002a42.module.css
+    [next]/internal/font/google/architects_daughter_d6002a42.js
+    ./src/app/layout.tsx
+
+
+⚠ [next]/internal/font/google/archivo_520d0072.module.css
+Warning: next/font: warning:
+Failed to download Archivo from Google Fonts. Using a fallback font instead.
+If you are offline or behind a proxy, self-host the font with next/font/local, or set HTTP_PROXY/HTTPS_PROXY so Next.js can reach fonts.googleapis.com.
+
+Import trace:
+  Server Component:
+    [next]/internal/font/google/archivo_520d0072.module.css
+    [next]/internal/font/google/archivo_520d0072.js
+    ./src/app/layout.tsx
+
+
+⚠ [next]/internal/font/google/source_sans_3_9ad7ec47.module.css
+Warning: next/font: warning:
+Failed to download Source Sans 3 from Google Fonts. Using a fallback font instead.
+If you are offline or behind a proxy, self-host the font with next/font/local, or set HTTP_PROXY/HTTPS_PROXY so Next.js can reach fonts.googleapis.com.
+
+Import trace:
+  Server Component:
+    [next]/internal/font/google/source_sans_3_9ad7ec47.module.css
+    [next]/internal/font/google/source_sans_3_9ad7ec47.js
+    ./src/app/layout.tsx
+
+
+⚠ [next]/internal/font/google/architects_daughter_d6002a42.module.css
+Warning: Error while requesting resource
+There was an issue establishing a connection while requesting https://fonts.googleapis.com/css2?family=Architects+Daughter:wght@400&display=swap
+
+Import trace:
+  Server Component:
+    [next]/internal/font/google/architects_daughter_d6002a42.module.css
+    [next]/internal/font/google/architects_daughter_d6002a42.js
+    ./src/app/layout.tsx
+
+
+⚠ [next]/internal/font/google/archivo_520d0072.module.css
+Warning: Error while requesting resource
+There was an issue establishing a connection while requesting https://fonts.googleapis.com/css2?family=Archivo:wght@100..900&display=swap
+
+Import trace:
+  Server Component:
+    [next]/internal/font/google/archivo_520d0072.module.css
+    [next]/internal/font/google/archivo_520d0072.js
+    ./src/app/layout.tsx
+
+
+⚠ [next]/internal/font/google/source_sans_3_9ad7ec47.module.css
+Warning: Error while requesting resource
+There was an issue establishing a connection while requesting https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@200..900&display=swap
+
+Import trace:
+  Server Component:
+    [next]/internal/font/google/source_sans_3_9ad7ec47.module.css
+    [next]/internal/font/google/source_sans_3_9ad7ec47.js
+    ./src/app/layout.tsx
+
+
+⚠ [next]/internal/font/google/architects_daughter_d6002a42.module.css
+Warning: next/font: warning:
+Failed to download Architects Daughter from Google Fonts. Using a fallback font instead.
+If you are offline or behind a proxy, self-host the font with next/font/local, or set HTTP_PROXY/HTTPS_PROXY so Next.js can reach fonts.googleapis.com.
+
+Import trace:
+  Server Component:
+    [next]/internal/font/google/architects_daughter_d6002a42.module.css
+    [next]/internal/font/google/architects_daughter_d6002a42.js
+    ./src/app/layout.tsx
+
+
+⚠ [next]/internal/font/google/archivo_520d0072.module.css
+Warning: next/font: warning:
+Failed to download Archivo from Google Fonts. Using a fallback font instead.
+If you are offline or behind a proxy, self-host the font with next/font/local, or set HTTP_PROXY/HTTPS_PROXY so Next.js can reach fonts.googleapis.com.
+
+Import trace:
+  Server Component:
+    [next]/internal/font/google/archivo_520d0072.module.css
+    [next]/internal/font/google/archivo_520d0072.js
+    ./src/app/layout.tsx
+
+
+⚠ [next]/internal/font/google/source_sans_3_9ad7ec47.module.css
+Warning: next/font: warning:
+Failed to download Source Sans 3 from Google Fonts. Using a fallback font instead.
+If you are offline or behind a proxy, self-host the font with next/font/local, or set HTTP_PROXY/HTTPS_PROXY so Next.js can reach fonts.googleapis.com.
+
+Import trace:
+  Server Component:
+    [next]/internal/font/google/source_sans_3_9ad7ec47.module.css
+    [next]/internal/font/google/source_sans_3_9ad7ec47.js
+    ./src/app/layout.tsx
+
+
+ GET / 200 in 355ms (next.js: 13ms, application-code: 341ms)
+⚠ [next]/internal/font/google/architects_daughter_d6002a42.module.css
+Warning: Error while requesting resource
+There was an issue establishing a connection while requesting https://fonts.googleapis.com/css2?family=Architects+Daughter:wght@400&display=swap
+
+Import trace:
+  Server Component:
+    [next]/internal/font/google/architects_daughter_d6002a42.module.css
+    [next]/internal/font/google/architects_daughter_d6002a42.js
+    ./src/app/layout.tsx
+
+
+⚠ [next]/internal/font/google/archivo_520d0072.module.css
+Warning: Error while requesting resource
+There was an issue establishing a connection while requesting https://fonts.googleapis.com/css2?family=Archivo:wght@100..900&display=swap
+
+Import trace:
+  Server Component:
+    [next]/internal/font/google/archivo_520d0072.module.css
+    [next]/internal/font/google/archivo_520d0072.js
+    ./src/app/layout.tsx
+
+
+⚠ [next]/internal/font/google/source_sans_3_9ad7ec47.module.css
+Warning: Error while requesting resource
+There was an issue establishing a connection while requesting https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@200..900&display=swap
+
+Import trace:
+  Server Component:
+    [next]/internal/font/google/source_sans_3_9ad7ec47.module.css
+    [next]/internal/font/google/source_sans_3_9ad7ec47.js
+    ./src/app/layout.tsx
+
+
+⚠ [next]/internal/font/google/architects_daughter_d6002a42.module.css
+Warning: next/font: warning:
+Failed to download Architects Daughter from Google Fonts. Using a fallback font instead.
+If you are offline or behind a proxy, self-host the font with next/font/local, or set HTTP_PROXY/HTTPS_PROXY so Next.js can reach fonts.googleapis.com.
+
+Import trace:
+  Server Component:
+    [next]/internal/font/google/architects_daughter_d6002a42.module.css
+    [next]/internal/font/google/architects_daughter_d6002a42.js
+    ./src/app/layout.tsx
+
+
+⚠ [next]/internal/font/google/archivo_520d0072.module.css
+Warning: next/font: warning:
+Failed to download Archivo from Google Fonts. Using a fallback font instead.
+If you are offline or behind a proxy, self-host the font with next/font/local, or set HTTP_PROXY/HTTPS_PROXY so Next.js can reach fonts.googleapis.com.
+
+Import trace:
+  Server Component:
+    [next]/internal/font/google/archivo_520d0072.module.css
+    [next]/internal/font/google/archivo_520d0072.js
+    ./src/app/layout.tsx
+
+
+⚠ [next]/internal/font/google/source_sans_3_9ad7ec47.module.css
+Warning: next/font: warning:
+Failed to download Source Sans 3 from Google Fonts. Using a fallback font instead.
+If you are offline or behind a proxy, self-host the font with next/font/local, or set HTTP_PROXY/HTTPS_PROXY so Next.js can reach fonts.googleapis.com.
+
+Import trace:
+  Server Component:
+    [next]/internal/font/google/source_sans_3_9ad7ec47.module.css
+    [next]/internal/font/google/source_sans_3_9ad7ec47.js
+    ./src/app/layout.tsx
+
+
+⚠ [next]/internal/font/google/architects_daughter_d6002a42.module.css
+Warning: Error while requesting resource
+There was an issue establishing a connection while requesting https://fonts.googleapis.com/css2?family=Architects+Daughter:wght@400&display=swap
+
+Import trace:
+  Server Component:
+    [next]/internal/font/google/architects_daughter_d6002a42.module.css
+    [next]/internal/font/google/architects_daughter_d6002a42.js
+    ./src/app/layout.tsx
+
+
+⚠ [next]/internal/font/google/archivo_520d0072.module.css
+Warning: Error while requesting resource
+There was an issue establishing a connection while requesting https://fonts.googleapis.com/css2?family=Archivo:wght@100..900&display=swap
+
+Import trace:
+  Server Component:
+    [next]/internal/font/google/archivo_520d0072.module.css
+    [next]/internal/font/google/archivo_520d0072.js
+    ./src/app/layout.tsx
+
+
+⚠ [next]/internal/font/google/source_sans_3_9ad7ec47.module.css
+Warning: Error while requesting resource
+There was an issue establishing a connection while requesting https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@200..900&display=swap
+
+Import trace:
+  Server Component:
+    [next]/internal/font/google/source_sans_3_9ad7ec47.module.css
+    [next]/internal/font/google/source_sans_3_9ad7ec47.js
+    ./src/app/layout.tsx
+
+
+⚠ [next]/internal/font/google/architects_daughter_d6002a42.module.css
+Warning: next/font: warning:
+Failed to download Architects Daughter from Google Fonts. Using a fallback font instead.
+If you are offline or behind a proxy, self-host the font with next/font/local, or set HTTP_PROXY/HTTPS_PROXY so Next.js can reach fonts.googleapis.com.
+
+Import trace:
+  Server Component:
+    [next]/internal/font/google/architects_daughter_d6002a42.module.css
+    [next]/internal/font/google/architects_daughter_d6002a42.js
+    ./src/app/layout.tsx
+
+
+⚠ [next]/internal/font/google/archivo_520d0072.module.css
+Warning: next/font: warning:
+Failed to download Archivo from Google Fonts. Using a fallback font instead.
+If you are offline or behind a proxy, self-host the font with next/font/local, or set HTTP_PROXY/HTTPS_PROXY so Next.js can reach fonts.googleapis.com.
+
+Import trace:
+  Server Component:
+    [next]/internal/font/google/archivo_520d0072.module.css
+    [next]/internal/font/google/archivo_520d0072.js
+    ./src/app/layout.tsx
+
+
+⚠ [next]/internal/font/google/source_sans_3_9ad7ec47.module.css
+Warning: next/font: warning:
+Failed to download Source Sans 3 from Google Fonts. Using a fallback font instead.
+If you are offline or behind a proxy, self-host the font with next/font/local, or set HTTP_PROXY/HTTPS_PROXY so Next.js can reach fonts.googleapis.com.
+
+Import trace:
+  Server Component:
+    [next]/internal/font/google/source_sans_3_9ad7ec47.module.css
+    [next]/internal/font/google/source_sans_3_9ad7ec47.js
+    ./src/app/layout.tsx
+
+
+ GET / 200 in 747ms (next.js: 22ms, application-code: 725ms)
+⚠ [next]/internal/font/google/architects_daughter_d6002a42.module.css
+Warning: Error while requesting resource
+There was an issue establishing a connection while requesting https://fonts.googleapis.com/css2?family=Architects+Daughter:wght@400&display=swap
+
+Import trace:
+  Server Component:
+    [next]/internal/font/google/architects_daughter_d6002a42.module.css
+    [next]/internal/font/google/architects_daughter_d6002a42.js
+    ./src/app/layout.tsx
+
+
+⚠ [next]/internal/font/google/archivo_520d0072.module.css
+Warning: Error while requesting resource
+There was an issue establishing a connection while requesting https://fonts.googleapis.com/css2?family=Archivo:wght@100..900&display=swap
+
+Import trace:
+  Server Component:
+    [next]/internal/font/google/archivo_520d0072.module.css
+    [next]/internal/font/google/archivo_520d0072.js
+    ./src/app/layout.tsx
+
+
+⚠ [next]/internal/font/google/source_sans_3_9ad7ec47.module.css
+Warning: Error while requesting resource
+There was an issue establishing a connection while requesting https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@200..900&display=swap
+
+Import trace:
+  Server Component:
+    [next]/internal/font/google/source_sans_3_9ad7ec47.module.css
+    [next]/internal/font/google/source_sans_3_9ad7ec47.js
+    ./src/app/layout.tsx
+
+
+⚠ [next]/internal/font/google/architects_daughter_d6002a42.module.css
+Warning: next/font: warning:
+Failed to download Architects Daughter from Google Fonts. Using a fallback font instead.
+If you are offline or behind a proxy, self-host the font with next/font/local, or set HTTP_PROXY/HTTPS_PROXY so Next.js can reach fonts.googleapis.com.
+
+Import trace:
+  Server Component:
+    [next]/internal/font/google/architects_daughter_d6002a42.module.css
+    [next]/internal/font/google/architects_daughter_d6002a42.js
+    ./src/app/layout.tsx
+
+
+⚠ [next]/internal/font/google/archivo_520d0072.module.css
+Warning: next/font: warning:
+Failed to download Archivo from Google Fonts. Using a fallback font instead.
+If you are offline or behind a proxy, self-host the font with next/font/local, or set HTTP_PROXY/HTTPS_PROXY so Next.js can reach fonts.googleapis.com.
+
+Import trace:
+  Server Component:
+    [next]/internal/font/google/archivo_520d0072.module.css
+    [next]/internal/font/google/archivo_520d0072.js
+    ./src/app/layout.tsx
+
+
+⚠ [next]/internal/font/google/source_sans_3_9ad7ec47.module.css
+Warning: next/font: warning:
+Failed to download Source Sans 3 from Google Fonts. Using a fallback font instead.
+If you are offline or behind a proxy, self-host the font with next/font/local, or set HTTP_PROXY/HTTPS_PROXY so Next.js can reach fonts.googleapis.com.
+
+Import trace:
+  Server Component:
+    [next]/internal/font/google/source_sans_3_9ad7ec47.module.css
+    [next]/internal/font/google/source_sans_3_9ad7ec47.js
+    ./src/app/layout.tsx
+
+
+⚠ [next]/internal/font/google/architects_daughter_d6002a42.module.css
+Warning: Error while requesting resource
+There was an issue establishing a connection while requesting https://fonts.googleapis.com/css2?family=Architects+Daughter:wght@400&display=swap
+
+Import trace:
+  Server Component:
+    [next]/internal/font/google/architects_daughter_d6002a42.module.css
+    [next]/internal/font/google/architects_daughter_d6002a42.js
+    ./src/app/layout.tsx
+
+
+⚠ [next]/internal/font/google/archivo_520d0072.module.css
+Warning: Error while requesting resource
+There was an issue establishing a connection while requesting https://fonts.googleapis.com/css2?family=Archivo:wght@100..900&display=swap
+
+Import trace:
+  Server Component:
+    [next]/internal/font/google/archivo_520d0072.module.css
+    [next]/internal/font/google/archivo_520d0072.js
+    ./src/app/layout.tsx
+
+
+⚠ [next]/internal/font/google/source_sans_3_9ad7ec47.module.css
+Warning: Error while requesting resource
+There was an issue establishing a connection while requesting https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@200..900&display=swap
+
+Import trace:
+  Server Component:
+    [next]/internal/font/google/source_sans_3_9ad7ec47.module.css
+    [next]/internal/font/google/source_sans_3_9ad7ec47.js
+    ./src/app/layout.tsx
+
+
+⚠ [next]/internal/font/google/architects_daughter_d6002a42.module.css
+Warning: next/font: warning:
+Failed to download Architects Daughter from Google Fonts. Using a fallback font instead.
+If you are offline or behind a proxy, self-host the font with next/font/local, or set HTTP_PROXY/HTTPS_PROXY so Next.js can reach fonts.googleapis.com.
+
+Import trace:
+  Server Component:
+    [next]/internal/font/google/architects_daughter_d6002a42.module.css
+    [next]/internal/font/google/architects_daughter_d6002a42.js
+    ./src/app/layout.tsx
+
+
+⚠ [next]/internal/font/google/archivo_520d0072.module.css
+Warning: next/font: warning:
+Failed to download Archivo from Google Fonts. Using a fallback font instead.
+If you are offline or behind a proxy, self-host the font with next/font/local, or set HTTP_PROXY/HTTPS_PROXY so Next.js can reach fonts.googleapis.com.
+
+Import trace:
+  Server Component:
+    [next]/internal/font/google/archivo_520d0072.module.css
+    [next]/internal/font/google/archivo_520d0072.js
+    ./src/app/layout.tsx
+
+
+⚠ [next]/internal/font/google/source_sans_3_9ad7ec47.module.css
+Warning: next/font: warning:
+Failed to download Source Sans 3 from Google Fonts. Using a fallback font instead.
+If you are offline or behind a proxy, self-host the font with next/font/local, or set HTTP_PROXY/HTTPS_PROXY so Next.js can reach fonts.googleapis.com.
+
+Import trace:
+  Server Component:
+    [next]/internal/font/google/source_sans_3_9ad7ec47.module.css
+    [next]/internal/font/google/source_sans_3_9ad7ec47.js
+    ./src/app/layout.tsx
+
+
+ GET / 200 in 558ms (next.js: 7ms, application-code: 551ms)
+⚠ [next]/internal/font/google/architects_daughter_d6002a42.module.css
+Warning: Error while requesting resource
+There was an issue establishing a connection while requesting https://fonts.googleapis.com/css2?family=Architects+Daughter:wght@400&display=swap
+
+Import trace:
+  Server Component:
+    [next]/internal/font/google/architects_daughter_d6002a42.module.css
+    [next]/internal/font/google/architects_daughter_d6002a42.js
+    ./src/app/layout.tsx
+
+
+⚠ [next]/internal/font/google/archivo_520d0072.module.css
+Warning: Error while requesting resource
+There was an issue establishing a connection while requesting https://fonts.googleapis.com/css2?family=Archivo:wght@100..900&display=swap
+
+Import trace:
+  Server Component:
+    [next]/internal/font/google/archivo_520d0072.module.css
+    [next]/internal/font/google/archivo_520d0072.js
+    ./src/app/layout.tsx
+
+
+⚠ [next]/internal/font/google/source_sans_3_9ad7ec47.module.css
+Warning: Error while requesting resource
+There was an issue establishing a connection while requesting https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@200..900&display=swap
+
+Import trace:
+  Server Component:
+    [next]/internal/font/google/source_sans_3_9ad7ec47.module.css
+    [next]/internal/font/google/source_sans_3_9ad7ec47.js
+    ./src/app/layout.tsx
+
+
+⚠ [next]/internal/font/google/architects_daughter_d6002a42.module.css
+Warning: next/font: warning:
+Failed to download Architects Daughter from Google Fonts. Using a fallback font instead.
+If you are offline or behind a proxy, self-host the font with next/font/local, or set HTTP_PROXY/HTTPS_PROXY so Next.js can reach fonts.googleapis.com.
+
+Import trace:
+  Server Component:
+    [next]/internal/font/google/architects_daughter_d6002a42.module.css
+    [next]/internal/font/google/architects_daughter_d6002a42.js
+    ./src/app/layout.tsx
+
+
+⚠ [next]/internal/font/google/archivo_520d0072.module.css
+Warning: next/font: warning:
+Failed to download Archivo from Google Fonts. Using a fallback font instead.
+If you are offline or behind a proxy, self-host the font with next/font/local, or set HTTP_PROXY/HTTPS_PROXY so Next.js can reach fonts.googleapis.com.
+
+Import trace:
+  Server Component:
+    [next]/internal/font/google/archivo_520d0072.module.css
+    [next]/internal/font/google/archivo_520d0072.js
+    ./src/app/layout.tsx
+
+
+⚠ [next]/internal/font/google/source_sans_3_9ad7ec47.module.css
+Warning: next/font: warning:
+Failed to download Source Sans 3 from Google Fonts. Using a fallback font instead.
+If you are offline or behind a proxy, self-host the font with next/font/local, or set HTTP_PROXY/HTTPS_PROXY so Next.js can reach fonts.googleapis.com.
+
+Import trace:
+  Server Component:
+    [next]/internal/font/google/source_sans_3_9ad7ec47.module.css
+    [next]/internal/font/google/source_sans_3_9ad7ec47.js
+    ./src/app/layout.tsx
+
+
+⚠ [next]/internal/font/google/architects_daughter_d6002a42.module.css
+Warning: Error while requesting resource
+There was an issue establishing a connection while requesting https://fonts.googleapis.com/css2?family=Architects+Daughter:wght@400&display=swap
+
+Import trace:
+  Server Component:
+    [next]/internal/font/google/architects_daughter_d6002a42.module.css
+    [next]/internal/font/google/architects_daughter_d6002a42.js
+    ./src/app/layout.tsx
+
+
+⚠ [next]/internal/font/google/archivo_520d0072.module.css
+Warning: Error while requesting resource
+There was an issue establishing a connection while requesting https://fonts.googleapis.com/css2?family=Archivo:wght@100..900&display=swap
+
+Import trace:
+  Server Component:
+    [next]/internal/font/google/archivo_520d0072.module.css
+    [next]/internal/font/google/archivo_520d0072.js
+    ./src/app/layout.tsx
+
+
+⚠ [next]/internal/font/google/source_sans_3_9ad7ec47.module.css
+Warning: Error while requesting resource
+There was an issue establishing a connection while requesting https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@200..900&display=swap
+
+Import trace:
+  Server Component:
+    [next]/internal/font/google/source_sans_3_9ad7ec47.module.css
+    [next]/internal/font/google/source_sans_3_9ad7ec47.js
+    ./src/app/layout.tsx
+
+
+⚠ [next]/internal/font/google/architects_daughter_d6002a42.module.css
+Warning: next/font: warning:
+Failed to download Architects Daughter from Google Fonts. Using a fallback font instead.
+If you are offline or behind a proxy, self-host the font with next/font/local, or set HTTP_PROXY/HTTPS_PROXY so Next.js can reach fonts.googleapis.com.
+
+Import trace:
+  Server Component:
+    [next]/internal/font/google/architects_daughter_d6002a42.module.css
+    [next]/internal/font/google/architects_daughter_d6002a42.js
+    ./src/app/layout.tsx
+
+
+⚠ [next]/internal/font/google/archivo_520d0072.module.css
+Warning: next/font: warning:
+Failed to download Archivo from Google Fonts. Using a fallback font instead.
+If you are offline or behind a proxy, self-host the font with next/font/local, or set HTTP_PROXY/HTTPS_PROXY so Next.js can reach fonts.googleapis.com.
+
+Import trace:
+  Server Component:
+    [next]/internal/font/google/archivo_520d0072.module.css
+    [next]/internal/font/google/archivo_520d0072.js
+    ./src/app/layout.tsx
+
+
+⚠ [next]/internal/font/google/source_sans_3_9ad7ec47.module.css
+Warning: next/font: warning:
+Failed to download Source Sans 3 from Google Fonts. Using a fallback font instead.
+If you are offline or behind a proxy, self-host the font with next/font/local, or set HTTP_PROXY/HTTPS_PROXY so Next.js can reach fonts.googleapis.com.
+
+Import trace:
+  Server Component:
+    [next]/internal/font/google/source_sans_3_9ad7ec47.module.css
+    [next]/internal/font/google/source_sans_3_9ad7ec47.js
+    ./src/app/layout.tsx
+
+
+⚠ [next]/internal/font/google/architects_daughter_d6002a42.module.css
+Warning: Error while requesting resource
+There was an issue establishing a connection while requesting https://fonts.googleapis.com/css2?family=Architects+Daughter:wght@400&display=swap
+
+Import trace:
+  Server Component:
+    [next]/internal/font/google/architects_daughter_d6002a42.module.css
+    [next]/internal/font/google/architects_daughter_d6002a42.js
+    ./src/app/layout.tsx
+
+
+⚠ [next]/internal/font/google/archivo_520d0072.module.css
+Warning: Error while requesting resource
+There was an issue establishing a connection while requesting https://fonts.googleapis.com/css2?family=Archivo:wght@100..900&display=swap
+
+Import trace:
+  Server Component:
+    [next]/internal/font/google/archivo_520d0072.module.css
+    [next]/internal/font/google/archivo_520d0072.js
+    ./src/app/layout.tsx
+
+
+⚠ [next]/internal/font/google/source_sans_3_9ad7ec47.module.css
+Warning: Error while requesting resource
+There was an issue establishing a connection while requesting https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@200..900&display=swap
+
+Import trace:
+  Server Component:
+    [next]/internal/font/google/source_sans_3_9ad7ec47.module.css
+    [next]/internal/font/google/source_sans_3_9ad7ec47.js
+    ./src/app/layout.tsx
+
+
+⚠ [next]/internal/font/google/architects_daughter_d6002a42.module.css
+Warning: next/font: warning:
+Failed to download Architects Daughter from Google Fonts. Using a fallback font instead.
+If you are offline or behind a proxy, self-host the font with next/font/local, or set HTTP_PROXY/HTTPS_PROXY so Next.js can reach fonts.googleapis.com.
+
+Import trace:
+  Server Component:
+    [next]/internal/font/google/architects_daughter_d6002a42.module.css
+    [next]/internal/font/google/architects_daughter_d6002a42.js
+    ./src/app/layout.tsx
+
+
+⚠ [next]/internal/font/google/archivo_520d0072.module.css
+Warning: next/font: warning:
+Failed to download Archivo from Google Fonts. Using a fallback font instead.
+If you are offline or behind a proxy, self-host the font with next/font/local, or set HTTP_PROXY/HTTPS_PROXY so Next.js can reach fonts.googleapis.com.
+
+Import trace:
+  Server Component:
+    [next]/internal/font/google/archivo_520d0072.module.css
+    [next]/internal/font/google/archivo_520d0072.js
+    ./src/app/layout.tsx
+
+
+⚠ [next]/internal/font/google/source_sans_3_9ad7ec47.module.css
+Warning: next/font: warning:
+Failed to download Source Sans 3 from Google Fonts. Using a fallback font instead.
+If you are offline or behind a proxy, self-host the font with next/font/local, or set HTTP_PROXY/HTTPS_PROXY so Next.js can reach fonts.googleapis.com.
+
+Import trace:
+  Server Component:
+    [next]/internal/font/google/source_sans_3_9ad7ec47.module.css
+    [next]/internal/font/google/source_sans_3_9ad7ec47.js
+    ./src/app/layout.tsx
+
+
+⚠ [next]/internal/font/google/architects_daughter_d6002a42.module.css
+Warning: Error while requesting resource
+There was an issue establishing a connection while requesting https://fonts.googleapis.com/css2?family=Architects+Daughter:wght@400&display=swap
+
+Import trace:
+  Server Component:
+    [next]/internal/font/google/architects_daughter_d6002a42.module.css
+    [next]/internal/font/google/architects_daughter_d6002a42.js
+    ./src/app/layout.tsx
+
+
+⚠ [next]/internal/font/google/archivo_520d0072.module.css
+Warning: Error while requesting resource
+There was an issue establishing a connection while requesting https://fonts.googleapis.com/css2?family=Archivo:wght@100..900&display=swap
+
+Import trace:
+  Server Component:
+    [next]/internal/font/google/archivo_520d0072.module.css
+    [next]/internal/font/google/archivo_520d0072.js
+    ./src/app/layout.tsx
+
+
+⚠ [next]/internal/font/google/source_sans_3_9ad7ec47.module.css
+Warning: Error while requesting resource
+There was an issue establishing a connection while requesting https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@200..900&display=swap
+
+Import trace:
+  Server Component:
+    [next]/internal/font/google/source_sans_3_9ad7ec47.module.css
+    [next]/internal/font/google/source_sans_3_9ad7ec47.js
+    ./src/app/layout.tsx
+
+
+⚠ [next]/internal/font/google/architects_daughter_d6002a42.module.css
+Warning: next/font: warning:
+Failed to download Architects Daughter from Google Fonts. Using a fallback font instead.
+If you are offline or behind a proxy, self-host the font with next/font/local, or set HTTP_PROXY/HTTPS_PROXY so Next.js can reach fonts.googleapis.com.
+
+Import trace:
+  Server Component:
+    [next]/internal/font/google/architects_daughter_d6002a42.module.css
+    [next]/internal/font/google/architects_daughter_d6002a42.js
+    ./src/app/layout.tsx
+
+
+⚠ [next]/internal/font/google/archivo_520d0072.module.css
+Warning: next/font: warning:
+Failed to download Archivo from Google Fonts. Using a fallback font instead.
+If you are offline or behind a proxy, self-host the font with next/font/local, or set HTTP_PROXY/HTTPS_PROXY so Next.js can reach fonts.googleapis.com.
+
+Import trace:
+  Server Component:
+    [next]/internal/font/google/archivo_520d0072.module.css
+    [next]/internal/font/google/archivo_520d0072.js
+    ./src/app/layout.tsx
+
+
+⚠ [next]/internal/font/google/source_sans_3_9ad7ec47.module.css
+Warning: next/font: warning:
+Failed to download Source Sans 3 from Google Fonts. Using a fallback font instead.
+If you are offline or behind a proxy, self-host the font with next/font/local, or set HTTP_PROXY/HTTPS_PROXY so Next.js can reach fonts.googleapis.com.
+
+Import trace:
+  Server Component:
+    [next]/internal/font/google/source_sans_3_9ad7ec47.module.css
+    [next]/internal/font/google/source_sans_3_9ad7ec47.js
+    ./src/app/layout.tsx
+
+
